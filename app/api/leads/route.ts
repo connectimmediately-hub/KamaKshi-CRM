@@ -15,7 +15,7 @@ export async function POST(request:NextRequest){
   if(email&&(email.length>254||!/^\S+@\S+\.\S+$/.test(email)))return NextResponse.json({error:'Invalid email'},{status:400});
   if(whatsapp&&!/^\+?[0-9 ()-]{7,25}$/.test(whatsapp))return NextResponse.json({error:'Invalid WhatsApp number'},{status:400});
   const supabase=await createClient();
-  const {error}=await supabase.from('lead_submissions').insert({name:body.name.trim(),email:email||null,whatsapp:whatsapp||null,consent_status:'Opted in',source:'Kids Games ₹1250'});
+  const {error}=await supabase.from('lead_submissions').insert({name:body.name.trim(),email:email||null,whatsapp:whatsapp||null,consent_status:'Opted in',source:'Website'});
   if(error){console.error('Lead insert failed:',error.code);return NextResponse.json({error:'Unable to save inquiry'},{status:500})}
   return NextResponse.json({ok:true},{status:201});
  }catch{return NextResponse.json({error:'Invalid request'},{status:400})}
