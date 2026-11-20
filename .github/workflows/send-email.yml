@@ -23,6 +23,8 @@ jobs:
       - name: Run automated email script
         run: node send-email.js
         env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-          EMAIL_PASS: ${{ secrets.EMAIL_PASS }}
+          GMAIL_USER: connectimmediately@gmail.com
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          RECIPIENT_EMAIL: connectimmediately@gmail.com
+          COURSE_TRACK: English Speaking
+          STUDENT_NAME: Learner
