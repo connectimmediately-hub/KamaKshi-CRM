@@ -103,8 +103,9 @@ async function run() {
 
   const { data, error } = await supabase
     .from("leads")
-    .select("email")
-    .eq("owner_id", OWNER_ID);
+    .select("email, last_emailed_at")
+    .eq("owner_id", OWNER_ID)
+    .order("last_emailed_at", { ascending: true, nullsFirst: true });
 
   if (error) {
     throw new Error(
@@ -112,22 +113,26 @@ async function run() {
     );
   }
 
-  const uniqueEmails = [
-    ...new Set(
-      (data || [])
-        .map((row) => (row.email || "").trim().toLowerCase())
-        .filter((email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
-    ),
-  ].slice(0, MAX_EMAILS);
+  const seen = new Set();
+  const selectedEmails = [];
 
-  if (uniqueEmails.length === 0) {
+  for (const row of data || []) {
+    const normalized = (row.email || "").trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized)) continue;
+    if (seen.has(normalized)) continue;
+    seen.add(normalized);
+    selectedEmails.push(normalized);
+    if (selectedEmails.length >= MAX_EMAILS) break;
+  }
+
+  if (selectedEmails.length === 0) {
     console.log(`[NO_RECIPIENTS] No valid lead emails found for owner_id=${OWNER_ID}.`);
     return;
   }
 
-  const batches = chunkArray(uniqueEmails, BATCH_SIZE);
+  const batches = chunkArray(selectedEmails, BATCH_SIZE);
   console.log(
-    `Selected ${uniqueEmails.length} email(s) (cap: ${MAX_EMAILS}). Sending in ${batches.length} BCC batch(es) of up to ${BATCH_SIZE}...`
+    `Selected ${selectedEmails.length} email(s) (cap: ${MAX_EMAILS}). Sending in ${batches.length} BCC batch(es) of up to ${BATCH_SIZE}...`
   );
 
   for (let i = 0; i < batches.length; i++) {
@@ -157,8 +162,30 @@ async function run() {
     }
   }
 
+  const lastEmailedEmail = selectedEmails[selectedEmails.length - 1];
+  const stampedAt = new Date().toISOString();
+
+  const { error: updateErr } = await supabase
+    .from("leads")
+    .update({
+      last_emailed_at: stampedAt,
+      last_emailed_email: lastEmailedEmail,
+    })
+    .eq("owner_id", OWNER_ID)
+    .in("email", selectedEmails);
+
+  if (updateErr) {
+    console.error(
+      `[WARN_STAMP_FAILED] Emails sent, but failed updating last_emailed_at/last_emailed_email: ${updateErr.message}`
+    );
+  } else {
+    console.log(
+      `[STAMP_OK] Updated last_emailed_at (${stampedAt}) and last_emailed_email (${lastEmailedEmail}) for ${selectedEmails.length} recipient(s).`
+    );
+  }
+
   console.log(
-    `[CAMPAIGN_COMPLETE] Finished ${batches.length} batch(es) for ${uniqueEmails.length} recipient(s).`
+    `[CAMPAIGN_COMPLETE] Finished ${batches.length} batch(es) for ${selectedEmails.length} recipient(s).`
   );
 }
 
