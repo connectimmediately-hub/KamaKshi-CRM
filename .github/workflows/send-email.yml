@@ -1,6 +1,7 @@
 name: Automated Daily Connect Immediately Emails
 
 on:
+  workflow_dispatch:
   schedule:
     - cron: '30 4,8,12 * * *'
 
