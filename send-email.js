@@ -1,30 +1,35 @@
-name: Automated Daily Connect Immediately Emails
+const nodemailer = require("nodemailer");
 
-on:
-  workflow_dispatch:
-  schedule:
-    - cron: '30 4,8,12 * * *'
+async function sendEmail() {
+  const gmailUser = process.env.GMAIL_USER;
+  const gmailAppPassword = process.env.GMAIL_APP_PASSWORD;
+  const recipientEmail = process.env.RECIPIENT_EMAIL || gmailUser;
+  const courseTrack = process.env.COURSE_TRACK || "English Speaking";
+  const studentName = process.env.STUDENT_NAME || "Learner";
 
-jobs:
-  send-emails:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+  if (!gmailUser || !gmailAppPassword) {
+    throw new Error("Missing GMAIL_USER or GMAIL_APP_PASSWORD environment variable.");
+  }
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '18'
+  const transporter = nodemailer.createTransport({
+    service: "gmail",
+    auth: {
+      user: gmailUser,
+      pass: gmailAppPassword,
+    },
+  });
 
-      - name: Install dependencies
-        run: npm install
+  const info = await transporter.sendMail({
+    from: `"Connect Immediately" <${gmailUser}>`,
+    to: recipientEmail,
+    subject: `Connect Immediately - ${courseTrack} Session`,
+    text: `Hello ${studentName},\n\nHere is your Connect Immediately ${courseTrack} session update.\n\nBest regards,\nConnect Immediately Team`,
+  });
 
-      - name: Run automated email script
-        run: node send-email.js
-        env:
-          GMAIL_USER: connectimmediately@gmail.com
-          GMAIL_APP_PASSWORD: ${{ secrets.EMAIL_PASS }}
-          RECIPIENT_EMAIL: connectimmediately@gmail.com
-          COURSE_TRACK: English Speaking
-          STUDENT_NAME: Learner
+  console.log("Email sent successfully:", info.messageId);
+}
+
+sendEmail().catch((error) => {
+  console.error("Failed to send email:", error);
+  process.exit(1);
+});
