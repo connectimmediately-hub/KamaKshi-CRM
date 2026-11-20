@@ -64,7 +64,25 @@ async function run() {
 
   const supabase = createClient(
     process.env.SUPABASE_URL.trim(),
-    process.env.SUPABASE_SERVICE_ROLE_KEY.trim()
+    process.env.SUPABASE_SERVICE_ROLE_KEY.trim(),
+    {
+      auth: {
+        persistSession: false,
+        autoRefreshToken: false,
+      },
+      realtime: {
+        transport: class DummyTransport {
+          constructor() {}
+          connect() {}
+          disconnect() {}
+          send() {}
+          onopen() {}
+          onclose() {}
+          onerror() {}
+          onmessage() {}
+        },
+      },
+    }
   );
 
   const transporter = nodemailer.createTransport({
