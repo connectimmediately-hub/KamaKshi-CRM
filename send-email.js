@@ -1,25 +1,25 @@
-const nodemailer = require("nodemailer");
+import { createClient } from "@supabase/supabase-js";
+import nodemailer from "nodemailer";
 
-async function sendEmail() {
-  const gmailUser = process.env.GMAIL_USER;
-  const gmailAppPassword = process.env.GMAIL_APP_PASSWORD;
-  const recipientEmail = process.env.RECIPIENT_EMAIL || gmailUser;
-  const courseTrack = process.env.COURSE_TRACK || "English Speaking";
-  const studentName = process.env.STUDENT_NAME || "Learner";
+const supabase = createClient(
+  process.env.SUPABASE_URL,
+  process.env.SUPABASE_SERVICE_ROLE_KEY
+);
 
-  if (!gmailUser || !gmailAppPassword) {
-    throw new Error("Missing GMAIL_USER or GMAIL_APP_PASSWORD environment variable.");
-  }
+const transporter = nodemailer.createTransport({
+  service: "gmail",
+  auth: {
+    user: process.env.GMAIL_USER,
+    pass: process.env.GMAIL_APP_PASSWORD,
+  },
+});
 
-  const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-      user: gmailUser,
-      pass: gmailAppPassword,
-    },
-  });
+const OWNER_ID = "962c4bdd-d94d-4b49-9e1d-ce56b9c01ec4";
+const MAX_EMAILS = 250;
+const BATCH_SIZE = 40;
+const SUBJECT = "Connect Immediately - English Speaking Session";
 
-  const bodyText = `Hello ${studentName},
+const BODY_TEXT = `Hello Learner,
 
 Level up your career with real-world communication confidence! 🚀
 
@@ -29,19 +29,93 @@ We are launching our specialized Introductory English Speaking Classes designed 
 
 📌 Secure your spot today: https://task-management-534a5f.netlify.app/
 
-#CareerGrowth #CommunicationSkills #ProfessionalDevelopment #EnglishLearning #Freshers #WorkingProfessionals`;
+#CareerGrowth #CommunicationSkills #ProfessionalDevelopment #EnglishLearning #Freshers #WorkingProfessionals
 
-  const info = await transporter.sendMail({
-    from: `"Connect Immediately" <${gmailUser}>`,
-    to: recipientEmail,
-    subject: `Connect Immediately - ${courseTrack} Session`,
-    text: bodyText,
-  });
+Best regards,
+Connect Immediately Team`;
 
-  console.log("Email sent successfully:", info.messageId);
+const BODY_HTML = `<p>Hello Learner,</p>
+<p>Level up your career with real-world communication confidence! 🚀</p>
+<p>Whether you are a recent graduate stepping into the corporate world or a working professional aiming to lead with impact, strong spoken English is the ultimate career accelerator.</p>
+<p>We are launching our specialized Introductory English Speaking Classes designed to help you articulate your thoughts clearly, overcome hesitation, and communicate effortlessly in any professional setting.</p>
+<p>📌 Secure your spot today: <a href="https://task-management-534a5f.netlify.app/">https://task-management-534a5f.netlify.app/</a></p>
+<p>#CareerGrowth #CommunicationSkills #ProfessionalDevelopment #EnglishLearning #Freshers #WorkingProfessionals</p>
+<p>Best regards,<br>Connect Immediately Team</p>`;
+
+function chunkArray(items, size = 40) {
+  const chunks = [];
+  for (let i = 0; i < items.length; i += size) {
+    chunks.push(items.slice(i, i + size));
+  }
+  return chunks;
 }
 
-sendEmail().catch((error) => {
-  console.error("Failed to send email:", error);
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function run() {
+  if (
+    !process.env.SUPABASE_URL ||
+    !process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    !process.env.GMAIL_USER ||
+    !process.env.GMAIL_APP_PASSWORD
+  ) {
+    throw new Error(
+      "Missing one or more required environment variables: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, GMAIL_USER, GMAIL_APP_PASSWORD"
+    );
+  }
+
+  const { data, error } = await supabase
+    .from("leads")
+    .select("email")
+    .eq("owner_id", OWNER_ID);
+
+  if (error) {
+    throw new Error(`Supabase query failed: ${error.message}`);
+  }
+
+  const uniqueEmails = [
+    ...new Set(
+      (data || [])
+        .map((row) => (row.email || "").trim().toLowerCase())
+        .filter((email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+    ),
+  ].slice(0, MAX_EMAILS);
+
+  if (uniqueEmails.length === 0) {
+    console.log("No valid lead emails found for owner_id:", OWNER_ID);
+    return;
+  }
+
+  const batches = chunkArray(uniqueEmails, BATCH_SIZE);
+  console.log(
+    `Selected ${uniqueEmails.length} email(s) (max ${MAX_EMAILS}). Sending in ${batches.length} BCC batch(es) of up to ${BATCH_SIZE}...`
+  );
+
+  for (let i = 0; i < batches.length; i++) {
+    const bccBatch = batches[i];
+
+    await transporter.sendMail({
+      from: `"Connect Immediately Team" <${process.env.GMAIL_USER}>`,
+      to: process.env.GMAIL_USER,
+      bcc: bccBatch,
+      subject: SUBJECT,
+      text: BODY_TEXT,
+      html: BODY_HTML,
+    });
+
+    console.log(
+      `Batch ${i + 1}/${batches.length} sent via BCC (${bccBatch.length} recipients).`
+    );
+
+    if (i < batches.length - 1) {
+      await sleep(2000);
+    }
+  }
+}
+
+run().catch((err) => {
+  console.error("Error running BCC email campaign:", err);
   process.exit(1);
 });
