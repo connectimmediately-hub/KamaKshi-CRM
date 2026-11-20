@@ -19,11 +19,23 @@ async function sendEmail() {
     },
   });
 
+  const bodyText = `Hello ${studentName},
+
+Level up your career with real-world communication confidence! 🚀
+
+Whether you are a recent graduate stepping into the corporate world or a working professional aiming to lead with impact, strong spoken English is the ultimate career accelerator.
+
+We are launching our specialized Introductory English Speaking Classes designed to help you articulate your thoughts clearly, overcome hesitation, and communicate effortlessly in any professional setting.
+
+📌 Secure your spot today: https://task-management-534a5f.netlify.app/
+
+#CareerGrowth #CommunicationSkills #ProfessionalDevelopment #EnglishLearning #Freshers #WorkingProfessionals`;
+
   const info = await transporter.sendMail({
     from: `"Connect Immediately" <${gmailUser}>`,
     to: recipientEmail,
     subject: `Connect Immediately - ${courseTrack} Session`,
-    text: `Hello ${studentName},\n\nHere is your Connect Immediately ${courseTrack} session update.\n\nBest regards,\nConnect Immediately Team`,
+    text: bodyText,
   });
 
   console.log("Email sent successfully:", info.messageId);
