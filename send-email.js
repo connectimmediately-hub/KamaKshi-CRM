@@ -1,21 +1,8 @@
 import { createClient } from "@supabase/supabase-js";
 import nodemailer from "nodemailer";
 
-const supabase = createClient(
-  process.env.SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_ROLE_KEY
-);
-
-const transporter = nodemailer.createTransport({
-  service: "gmail",
-  auth: {
-    user: process.env.GMAIL_USER,
-    pass: process.env.GMAIL_APP_PASSWORD,
-  },
-});
-
 const OWNER_ID = "962c4bdd-d94d-4b49-9e1d-ce56b9c01ec4";
-const MAX_EMAILS = 250;
+const MAX_EMAILS = 150;
 const BATCH_SIZE = 40;
 const SUBJECT = "Connect Immediately - English Speaking Session";
 
@@ -54,15 +41,45 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-async function run() {
-  if (
-    !process.env.SUPABASE_URL ||
-    !process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    !process.env.GMAIL_USER ||
-    !process.env.GMAIL_APP_PASSWORD
-  ) {
+function validateEnv() {
+  const required = [
+    "SUPABASE_URL",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "GMAIL_USER",
+    "GMAIL_APP_PASSWORD",
+  ];
+  const missing = required.filter(
+    (key) => !process.env[key] || !String(process.env[key]).trim()
+  );
+
+  if (missing.length > 0) {
     throw new Error(
-      "Missing one or more required environment variables: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, GMAIL_USER, GMAIL_APP_PASSWORD"
+      `[ENV_ERROR] Missing or empty required secrets/env vars: ${missing.join(", ")}`
+    );
+  }
+}
+
+async function run() {
+  validateEnv();
+
+  const supabase = createClient(
+    process.env.SUPABASE_URL.trim(),
+    process.env.SUPABASE_SERVICE_ROLE_KEY.trim()
+  );
+
+  const transporter = nodemailer.createTransport({
+    service: "gmail",
+    auth: {
+      user: process.env.GMAIL_USER.trim(),
+      pass: process.env.GMAIL_APP_PASSWORD.trim(),
+    },
+  });
+
+  try {
+    await transporter.verify();
+  } catch (smtpErr) {
+    throw new Error(
+      `[SMTP_AUTH_ERROR] Gmail login failed for ${process.env.GMAIL_USER.trim()}: ${smtpErr.message}`
     );
   }
 
@@ -72,7 +89,9 @@ async function run() {
     .eq("owner_id", OWNER_ID);
 
   if (error) {
-    throw new Error(`Supabase query failed: ${error.message}`);
+    throw new Error(
+      `[SUPABASE_QUERY_ERROR] Failed fetching leads for owner_id=${OWNER_ID}: ${error.message} (code: ${error.code || "N/A"})`
+    );
   }
 
   const uniqueEmails = [
@@ -84,38 +103,49 @@ async function run() {
   ].slice(0, MAX_EMAILS);
 
   if (uniqueEmails.length === 0) {
-    console.log("No valid lead emails found for owner_id:", OWNER_ID);
+    console.log(`[NO_RECIPIENTS] No valid lead emails found for owner_id=${OWNER_ID}.`);
     return;
   }
 
   const batches = chunkArray(uniqueEmails, BATCH_SIZE);
   console.log(
-    `Selected ${uniqueEmails.length} email(s) (max ${MAX_EMAILS}). Sending in ${batches.length} BCC batch(es) of up to ${BATCH_SIZE}...`
+    `Selected ${uniqueEmails.length} email(s) (cap: ${MAX_EMAILS}). Sending in ${batches.length} BCC batch(es) of up to ${BATCH_SIZE}...`
   );
 
   for (let i = 0; i < batches.length; i++) {
     const bccBatch = batches[i];
 
-    await transporter.sendMail({
-      from: `"Connect Immediately Team" <${process.env.GMAIL_USER}>`,
-      to: process.env.GMAIL_USER,
-      bcc: bccBatch,
-      subject: SUBJECT,
-      text: BODY_TEXT,
-      html: BODY_HTML,
-    });
+    try {
+      await transporter.sendMail({
+        from: `"Connect Immediately Team" <${process.env.GMAIL_USER.trim()}>`,
+        to: process.env.GMAIL_USER.trim(),
+        bcc: bccBatch,
+        subject: SUBJECT,
+        text: BODY_TEXT,
+        html: BODY_HTML,
+      });
 
-    console.log(
-      `Batch ${i + 1}/${batches.length} sent via BCC (${bccBatch.length} recipients).`
-    );
+      console.log(
+        `[BATCH_OK] Batch ${i + 1}/${batches.length} sent via BCC (${bccBatch.length} recipients).`
+      );
+    } catch (sendErr) {
+      throw new Error(
+        `[BATCH_SEND_ERROR] Failed on batch ${i + 1}/${batches.length} (${bccBatch.length} recipients): ${sendErr.message}`
+      );
+    }
 
     if (i < batches.length - 1) {
       await sleep(2000);
     }
   }
+
+  console.log(
+    `[CAMPAIGN_COMPLETE] Finished ${batches.length} batch(es) for ${uniqueEmails.length} recipient(s).`
+  );
 }
 
 run().catch((err) => {
-  console.error("Error running BCC email campaign:", err);
+  console.error("\n--- CAMPAIGN FAILED ---");
+  console.error(err && err.message ? err.message : err);
   process.exit(1);
 });
