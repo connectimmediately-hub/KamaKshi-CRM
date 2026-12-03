@@ -37,3 +37,4 @@ Next.js 15 App Router + Supabase CRM starter. Includes email/password login, pro
 5. CRM dashboard uses `leads` rather than `lead_submissions`. Review submissions in Supabase and transfer only valid opted-in records to `leads` with the intended CRM user's `owner_id` (auth.users ID). Do not grant anonymous SELECT on `lead_submissions`.
 6. Before advertising: add a business privacy-policy URL, CAPTCHA/Turnstile, persistent IP-based rate limiting, deletion/opt-out handling, and verify all game content, price, delivery and payment terms. Honeypot and Origin checks are not sufficient spam protection by themselves.
 7. WhatsApp and mailto links open a conversation/composer only; they do not send messages automatically. Follow applicable messaging consent and platform rules.
+.
