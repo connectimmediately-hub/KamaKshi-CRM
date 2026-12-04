@@ -2,40 +2,43 @@
 @tailwind components;
 @tailwind utilities;
 body {
-  background: #f8fafc;
+  background: linear-gradient(to bottom right, #eef2ff, #faf5ff, #fdf2f8);
   color: #0f172a;
 }
 input,
 select,
 textarea {
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
+  border: 2px solid #e9d5ff;
+  border-radius: 12px;
   padding: 10px;
   width: 100%;
-  background: white;
+  background: #faf5ff;
 }
 button {
   cursor: pointer;
 }
 .btn {
-  background: #0f766e;
+  background: linear-gradient(to right, #4f46e5, #ec4899);
   color: white;
   padding: 10px 16px;
-  border-radius: 8px;
-  font-weight: 600;
+  border-radius: 12px;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(139,92,246,0.25);
 }
 .btn:disabled {
   opacity: 0.5;
 }
 .card {
   background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
+  border: 2px solid #f3e8ff;
+  border-radius: 24px;
   padding: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
 }
 .link {
-  color: #0f766e;
+  color: #7c3aed;
   text-decoration: underline;
+  font-weight: 700;
 }
 
 /* Studio and published websites */
