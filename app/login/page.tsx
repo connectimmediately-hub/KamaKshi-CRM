@@ -17,10 +17,8 @@ export default function Login() {
     e.preventDefault();
     setBusy(true);
     setMessage("");
-
     try {
       const sb = createClient();
-
       const { error } =
         mode === "login"
           ? await sb.auth.signInWithPassword({ email, password })
@@ -31,16 +29,12 @@ export default function Login() {
                 emailRedirectTo: `${window.location.origin}/auth/callback`,
               },
             });
-
       if (error) {
         setMessage(error.message);
         return;
       }
-
       if (mode === "signup") {
-        setMessage(
-          "Account created. Check your email for confirmation if required."
-        );
+        setMessage("Account created. Check your email for confirmation if required.");
       } else {
         router.push("/dashboard");
         router.refresh();
@@ -53,73 +47,50 @@ export default function Login() {
   }
 
   return (
-    <main className="max-w-md mx-auto mt-20 card">
-      <h1 className="text-3xl font-bold mb-5">
-        {mode === "login" ? "CRM sign in" : "Create CRM account"}
-      </h1>
+    <main className="min-h-screen flex bg-white">
+      {/* LEFT - POSTER */}
+      <div className="hidden lg:flex w-[55%] bg-gradient-to-br from-[#0B0F5C] via-[#1A1FA8] to-[#6D28D9] text-white flex-col justify-between p-10">
+        <div>
+          <div className="flex items-center gap-2">
+            <div className="w-9 h-9 bg-white rounded-lg flex items-center justify-center text-xl font-bold text-[#1A1FA8]">E</div>
+            <span className="font-bold text-lg">Education CRM</span>
+          </div>
+          <h1 className="text-5xl font-extrabold leading-[1.1] mt-16">
+            AI Tools, Tutorials<br />& Tuition
+          </h1>
+          <p className="mt-4 text-lg text-white/90">1st to 12th Std Admissions</p>
+          <p className="mt-2 text-sm text-white/70">Education Growth | Manage Leads. Grow Admissions.</p>
+        </div>
+        <div className="bg-white/10 rounded-2xl p-5">
+          <p className="text-sm">⭐ Trusted by 500+ Institutes</p>
+        </div>
+      </div>
 
-      <form onSubmit={submit} className="space-y-4">
-        <label className="block">
-          Email
-          <input
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-        </label>
-
-        <label className="block">
-          Password
-          <input
-            type="password"
-            minLength={6}
-            required
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-        </label>
-
-        {mode === "login" && (
-          <p className="text-right -mt-2">
-            <Link href="/forgot-password" className="text-sm text-teal-700">
-              Forgot password?
-            </Link>
-          </p>
-        )}
-
-        <button className="btn w-full" disabled={busy}>
-          {busy
-            ? "Please wait..."
-            : mode === "login"
-              ? "Sign in"
-              : "Sign up"}
-        </button>
-      </form>
-
-      {message && (
-        <p role="status" className="mt-4 text-sm">
-          {message}
-        </p>
-      )}
-
-      <button
-        className="link mt-5"
-        onClick={() => {
-          setMode(mode === "login" ? "signup" : "login");
-          setMessage("");
-        }}
-      >
-        {mode === "login"
-          ? "Create an account"
-          : "Already registered? Sign in"}
-      </button>
-
-      <p className="mt-5">
-        <Link href="/" className="link">
-          Home
-        </Link>
-      </p>
+      {/* RIGHT - LOGIN */}
+      <div className="flex-1 flex items-center justify-center p-6">
+        <div className="w-full max-w-md">
+          <h1 className="text-3xl font-bold mb-2">{mode === "login" ? "CRM sign in" : "Create CRM account"}</h1>
+          <p className="text-sm text-gray-500 mb-6">AI Tools, Tutorials & Tuition - 1st to 12th Std</p>
+          <form onSubmit={submit} className="space-y-4">
+            <label className="block text-sm font-medium">
+              Email
+              <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1 w-full border rounded-lg px-3 py-2.5" placeholder="you@school.com" />
+            </label>
+            <label className="block text-sm font-medium">
+              Password
+              <input type="password" minLength={6} required value={password} onChange={(e) => setPassword(e.target.value)} className="mt-1 w-full border rounded-lg px-3 py-2.5" placeholder="••••••••" />
+            </label>
+            <button className="w-full bg-indigo-600 text-white font-semibold py-3 rounded-lg" disabled={busy}>
+              {busy ? "Please wait..." : mode === "login" ? "Sign in" : "Sign up"}
+            </button>
+          </form>
+          {message && <p className="mt-4 text-sm bg-indigo-50 p-3 rounded-lg">{message}</p>}
+          <button className="text-sm text-indigo-600 mt-5 hover:underline" onClick={() => { setMode(mode === "login" ? "signup" : "login"); setMessage(""); }}>
+            {mode === "login" ? "Create an account" : "Already registered? Sign in"}
+          </button>
+          <p className="mt-5"><Link href="/" className="text-sm text-gray-500">← Home</Link></p>
+        </div>
+      </div>
     </main>
   );
 }
