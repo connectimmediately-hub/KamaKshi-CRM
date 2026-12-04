@@ -15,7 +15,7 @@ export default function Home(){
       </nav>
 
       <section className="py-12">
-        <h1 className="text-5xl font-bold mb-5">AI Tools and Tuitions</h1>
+        <h1 className="text-5xl font-bold mb-5">AI Tools and Education Tuitions and Learning</h1>
         <p className="text-xl text-slate-600 mb-8">A simple CRM for consent-based lead capture and sales follow-up.</p>
 
         <div className="flex gap-3 mb-8">
