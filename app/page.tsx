@@ -6,6 +6,7 @@ export default function Home(){
   const [showLogin, setShowLogin] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  <Link href="/forgot-password" className="text-sm text-teal-700">Forgot password?</Link>
 
   return (
     <main className="max-w-4xl mx-auto p-8">
