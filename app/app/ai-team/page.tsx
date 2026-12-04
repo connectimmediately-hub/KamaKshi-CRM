@@ -18,7 +18,9 @@ const aiTeam = [
     role: "AI Salesperson",
     emoji: "💰",
     color: "from-purple-500 to-pink-500",
-    desc: "24 Hrs Sales karegi. Demo degi, Tuition samjhayegi aur QR Scan karwa ke Monthly Tuition lega.",
+    desc: "24 Hrs Sales karegi. Demo degi, Tuition samjhayegi aur <img src="/qr.png" alt="Scan to Pay" className="w-56 h-56 object-contain rounded-xl" />
+<p className="font-black mt-2">Scan to Pay</p>
+<p className="text-xs text-slate-500">Academy Thunder</p> Scan karwa ke Monthly Tuition lega.",
     points: ["Live Demo", "Tuition Plans", "QR Scan Payment"],
     cta: "Demo + Tuition Lo",
     link: "#ajakshi-plans",
