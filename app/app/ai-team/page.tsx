@@ -18,9 +18,7 @@ const aiTeam = [
     role: "AI Salesperson",
     emoji: "💰",
     color: "from-purple-500 to-pink-500",
-    desc: "24 Hrs Sales karegi. Demo degi, Tuition samjhayegi aur <img src="/qr.png" alt="Scan to Pay" className="w-56 h-56 object-contain rounded-xl" />
-<p className="font-black mt-2">Scan to Pay</p>
-<p className="text-xs text-slate-500">Academy Thunder</p> Scan karwa ke Monthly Tuition lega.",
+    desc: "24 Hrs Sales karegi. Demo degi, Tuition samjhayegi aur QR Scan karwa ke Monthly Tuition lega.",
     points: ["Live Demo", "Tuition Plans", "QR Scan Payment"],
     cta: "Demo + Tuition Lo",
     link: "#ajakshi-plans",
@@ -59,6 +57,7 @@ export default function AITeam() {
   const [topic, setTopic] = useState("");
   const [question, setQuestion] = useState("");
   const [freeUsed, setFreeUsed] = useState(false);
+  const [showUpi, setShowUpi] = useState(false);
 
   return (
     <main className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50">
@@ -112,14 +111,22 @@ export default function AITeam() {
             <div>
               <h3 className="font-black">Scan karke Pay Karo</h3>
               <p className="text-sm text-slate-600">Selected: <b>{selectedClass}</b></p>
-              <p className="text-sm mt-2">UPI ID: <b>your-upi@okhdfc</b> <span className="text-xs">(Baad me apna UPI yaha daal dena)</span></p>
+              {!showUpi ? (
+                <button onClick={() => setShowUpi(true)} className="mt-3 text-sm font-bold text-purple-600 underline">
+                  UPI ID chahiye? Yaha click karo
+                </button>
+              ) : (
+                <p className="text-sm mt-3 bg-white border-2 border-purple-100 rounded-xl px-3 py-2">
+                  UPI ID: <b>9299908507@ptyes</b>
+                </p>
+              )}
               <p className="text-xs text-slate-500 mt-2">PhonePe / GPay / Paytm se scan karo. Pay ke baad screenshot WhatsApp pe bhejo, Achepatan connect karega.</p>
               <Link href="/lead" className="inline-block mt-3 bg-gradient-to-r from-indigo-600 to-pink-500 text-white font-bold px-5 py-3 rounded-xl">Join + Pay Confirm Karo →</Link>
             </div>
-            <div className="bg-white rounded-2xl border-2 border-dashed border-purple-300 flex flex-col items-center justify-center p-6 text-center">
-              <div className="text-6xl">📷</div>
-              <p className="font-black mt-2">QR Yaha Aayega</p>
-              <p className="text-xs text-slate-500">Apne UPI App se QR banao aur yaha image daal do</p>
+            <div className="bg-white rounded-2xl border-2 border-purple-200 flex flex-col items-center justify-center p-4 text-center">
+              <img src="/qr.png" alt="Scan to Pay" className="w-56 h-56 object-contain rounded-xl" />
+              <p className="font-black mt-2">Scan to Pay</p>
+              <p className="text-xs text-slate-500">Academy Thunder</p>
             </div>
           </div>
         </section>
