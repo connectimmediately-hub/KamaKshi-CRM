@@ -6,7 +6,6 @@ export default function Home(){
   const [showLogin, setShowLogin] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  <Link href="/forgot-password" className="text-sm text-teal-700">Forgot password?</Link>
 
   return (
     <main className="max-w-4xl mx-auto p-8">
@@ -41,6 +40,7 @@ export default function Home(){
             <input className="w-full border rounded-lg px-3 py-2 mb-3" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
             <input type="password" className="w-full border rounded-lg px-3 py-2 mb-4" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} />
             <Link href="/dashboard" className="btn w-full text-center block">Continue</Link>
+            <p className="text-center text-sm mt-3"><Link href="/forgot-password" className="text-teal-700">Forgot password?</Link></p>
           </div>
         </div>
       )}
