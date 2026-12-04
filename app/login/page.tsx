@@ -19,16 +19,24 @@ export default function Login() {
     setMessage("");
     try {
       const sb = createClient();
-      const { error } =
-        mode === "login"
-          ? await sb.auth.signInWithPassword({ email, password })
-          : await sb.auth.signUp({
-              email,
-              password,
-              options: {
-                emailRedirectTo: `${window.location.origin}/auth/callback`,
-              },
-            });
+      
+      // 10 sec timeout - atakega nahi
+      const timeout = new Promise((_, reject) => 
+        setTimeout(() => reject(new Error("Connection timeout. Supabase URL / Key Vercel me check karo.")), 10000)
+      );
+
+      const authPromise = mode === "login"
+        ? sb.auth.signInWithPassword({ email, password })
+        : sb.auth.signUp({
+            email,
+            password,
+            options: {
+              emailRedirectTo: `${window.location.origin}/auth/callback`,
+            },
+          });
+
+      const { error } = await Promise.race([authPromise, timeout]) as any;
+
       if (error) {
         setMessage(error.message);
         return;
@@ -39,6 +47,26 @@ export default function Login() {
         router.push("/dashboard");
         router.refresh();
       }
+    } catch (err: any) {
+      setMessage(err.message || "Unable to connect. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function forgotPassword() {
+    if (!email) {
+      setMessage("Pehle Email box me apna email likho, phir Forgot Password dabao.");
+      return;
+    }
+    setBusy(true);
+    try {
+      const sb = createClient();
+      const { error } = await sb.auth.resetPasswordForEmail(email, {
+        redirectTo: `${window.location.origin}/reset-password`,
+      });
+      if (error) setMessage(error.message);
+      else setMessage("Password reset link tumhare email pe bhej diya hai. Inbox / Spam check karo.");
     } catch {
       setMessage("Unable to connect. Please try again.");
     } finally {
@@ -48,7 +76,6 @@ export default function Login() {
 
   return (
     <main className="min-h-screen flex bg-white">
-      {/* LEFT - POSTER */}
       <div className="hidden lg:flex w-[55%] bg-gradient-to-br from-[#0B0F5C] via-[#1A1FA8] to-[#6D28D9] text-white flex-col justify-between p-10">
         <div>
           <div className="flex items-center gap-2">
@@ -66,7 +93,6 @@ export default function Login() {
         </div>
       </div>
 
-      {/* RIGHT - LOGIN */}
       <div className="flex-1 flex items-center justify-center p-6">
         <div className="w-full max-w-md">
           <h1 className="text-3xl font-bold mb-2">{mode === "login" ? "CRM sign in" : "Create CRM account"}</h1>
@@ -85,9 +111,16 @@ export default function Login() {
             </button>
           </form>
           {message && <p className="mt-4 text-sm bg-indigo-50 p-3 rounded-lg">{message}</p>}
-          <button className="text-sm text-indigo-600 mt-5 hover:underline" onClick={() => { setMode(mode === "login" ? "signup" : "login"); setMessage(""); }}>
-            {mode === "login" ? "Create an account" : "Already registered? Sign in"}
-          </button>
+          <div className="flex justify-between mt-5">
+            <button className="text-sm text-indigo-600 hover:underline" onClick={() => { setMode(mode === "login" ? "signup" : "login"); setMessage(""); }}>
+              {mode === "login" ? "Create an account" : "Already registered? Sign in"}
+            </button>
+            {mode === "login" && (
+              <button className="text-sm text-indigo-600 hover:underline" onClick={forgotPassword}>
+                Forgot Password?
+              </button>
+            )}
+          </div>
           <p className="mt-5"><Link href="/" className="text-sm text-gray-500">← Home</Link></p>
         </div>
       </div>
