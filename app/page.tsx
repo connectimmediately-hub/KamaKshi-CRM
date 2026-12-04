@@ -29,7 +29,11 @@ export default function Home(){
 
         <section className="py-10 text-center">
           <span className="bg-yellow-300 text-black text-xs font-bold px-3 py-1.5 rounded-full">🎓 1st to 12th Std Admissions OPEN</span>
-          <h1 className="text-4xl sm:text-5xl font-black mt-5 leading-tight">AI Tools and Education<br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500">Tuitions & Learning</span></h1>
+          {/* TITLE CHANGED HERE */}
+          <h1 className="text-4xl sm:text-5xl font-black mt-5 leading-tight text-gray-900">
+            AI Tools and Tuitions<br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500">an Education Learning</span>
+          </h1>
           <p className="text-lg text-slate-600 mt-4 mb-8">A simple CRM for consent-based lead capture and sales follow-up.</p>
           <div className="flex justify-center gap-3 mb-10 flex-wrap">
             <Link className="bg-gradient-to-r from-indigo-600 to-pink-500 text-white font-bold px-6 py-3 rounded-full shadow-lg" href="/lead">Contact us 📞</Link>
