@@ -24,7 +24,7 @@ export default function Home(){
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <img src="/tuitions-education.jpg" alt="Tuitions and Education" className="w-full rounded-xl" />
+          <img src="/tuitions.jpg" alt="Tuitions and Education" className="w-full rounded-xl" />
           <img src="/ai-tutorials.jpg" alt="AI Tutorials" className="w-full rounded-xl" />
         </div>
       </section>
