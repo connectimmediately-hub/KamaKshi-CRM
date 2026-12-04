@@ -80,6 +80,14 @@ export default function Login() {
           />
         </label>
 
+        {mode === "login" && (
+          <p className="text-right -mt-2">
+            <Link href="/forgot-password" className="text-sm text-teal-700">
+              Forgot password?
+            </Link>
+          </p>
+        )}
+
         <button className="btn w-full" disabled={busy}>
           {busy
             ? "Please wait..."
