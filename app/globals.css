@@ -43,11 +43,11 @@ button {
 
 /* Studio and published websites */
 :root {
-  --studio-green: #164f43;
-  --studio-ink: #1e302b;
-  --studio-muted: #75817a;
-  --studio-line: #e2e7e1;
-  --studio-bg: #f7f8f3;
+  --studio-green: #7c3aed;
+  --studio-ink: #1e1b4b;
+  --studio-muted: #7c6aa8;
+  --studio-line: #e9d5ff;
+  --studio-bg: #faf5ff;
 }
 button,
 a,
@@ -65,14 +65,14 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid #b1bf64;
+  outline: 3px solid #c084fc;
   outline-offset: 3px;
 }
 .studio-shell {
   display: flex;
   min-height: 100vh;
   color: var(--studio-ink);
-  background: var(--studio-bg);
+  background: linear-gradient(to bottom right, #eef2ff, #faf5ff, #fdf2f8);
   font-family: Arial, sans-serif;
   font-size: 14px;
 }
@@ -135,19 +135,19 @@ textarea:focus-visible {
   font-size: 11px;
 }
 .sidebar-item.active {
-  background: #eaf0e5;
-  color: #1b4b3f;
+  background: linear-gradient(to right, #ede9fe, #fce7f3);
+  color: #7c3aed;
   font-weight: 700;
 }
 .sidebar-note {
   margin-top: auto;
   padding: 22px 16px;
-  border: 1px solid #e2e8db;
-  background: #f8faef;
+  border: 1px solid #e9d5ff;
+  background: linear-gradient(to bottom, #ede9fe, #fce7f3);
   border-radius: 12px;
 }
 .sidebar-note > span {
-  color: #6d8841;
+  color: #9333ea;
   font-size: 26px;
 }
 .sidebar-note h3 {
@@ -185,10 +185,10 @@ textarea:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #e7eddb;
+  background: #ede9fe;
   border-radius: 50%;
   font-weight: 700;
-  color: #496040;
+  color: #7c3aed;
   flex-shrink: 0;
 }
 .studio-main {
@@ -225,7 +225,7 @@ textarea:focus-visible {
   font-size: 10px;
   letter-spacing: 2px;
   font-weight: 700;
-  color: #688173;
+  color: #9333ea;
   margin-bottom: 13px;
 }
 .studio-page-title h1 {
@@ -256,18 +256,19 @@ textarea:focus-visible {
   white-space: nowrap;
 }
 .studio-primary {
-  background: var(--studio-green);
+  background: linear-gradient(to right, #4f46e5, #ec4899) !important;
   color: white !important;
+  box-shadow: 0 8px 20px rgba(139,92,246,0.25);
 }
 .studio-outline {
   background: white;
-  color: #344d42;
-  border-color: #d6ded6;
+  color: #5b21b6;
+  border-color: #e9d5ff;
 }
 .studio-text {
   background: none;
   border: 0;
-  color: #37674d;
+  color: #7c3aed;
   font-size: 12px;
   text-decoration: underline;
   cursor: pointer;
@@ -281,8 +282,8 @@ textarea:focus-visible {
   text-align: left;
 }
 .studio-welcome {
-  background: #edf0df;
-  border: 1px solid #e0e6cf;
+  background: linear-gradient(to right, #ede9fe, #fce7f3, #fef3c7);
+  border: 2px solid #e9d5ff;
   border-radius: 15px;
   padding: 36px 40px;
   display: flex;
@@ -296,15 +297,15 @@ textarea:focus-visible {
   letter-spacing: 0.6px;
   padding: 6px 9px;
   background: #fff8;
-  border: 1px solid #dce3cd;
+  border: 1px solid #e9d5ff;
   border-radius: 5px;
   display: inline-block;
-  color: #566b45;
+  color: #7c3aed;
 }
 .studio-pill.live {
-  background: #e8f4e8;
-  border-color: #d5e7d5;
-  color: #2d6e45;
+  background: #ede9fe;
+  border-color: #c4b5fd;
+  color: #6d28d9;
 }
 .studio-welcome h2 {
   font-size: 34px;
@@ -328,9 +329,9 @@ textarea:focus-visible {
 }
 .art-window {
   background: #fffef8;
-  border: 1px solid #d7dec9;
+  border: 1px solid #e9d5ff;
   border-radius: 12px;
-  box-shadow: 0 12px 35px #3e4f2115;
+  box-shadow: 0 12px 35px #7c3aed15;
   transform: rotate(-4deg);
   width: 310px;
   min-height: 225px;
@@ -339,22 +340,22 @@ textarea:focus-visible {
 }
 .art-window > div {
   font-size: 8px;
-  color: #b4bd9d;
-  border-bottom: 1px solid #e7ebdd;
+  color: #a78bfa;
+  border-bottom: 1px solid #f3e8ff;
   padding-bottom: 12px;
   letter-spacing: 2px;
 }
 .art-window > div span {
   float: right;
   letter-spacing: 0;
-  color: #567150;
+  color: #7c3aed;
 }
 .art-window h3 {
   font-family: Georgia, serif;
   font-size: 27px;
   line-height: 1.1;
   margin: 20px 0 10px;
-  color: #284c36;
+  color: #4c1d95;
 }
 .art-window p {
   font-size: 8px;
@@ -365,14 +366,14 @@ textarea:focus-visible {
   right: 20px;
   bottom: 20px;
   font-size: 60px;
-  color: #a8b36e;
+  color: #c084fc;
   font-weight: 400;
 }
 .art-line {
   display: block;
   width: 110px;
   height: 5px;
-  background: #e8ebdc;
+  background: #ede9fe;
   border-radius: 4px;
   margin: 7px 0;
 }
@@ -385,8 +386,8 @@ textarea:focus-visible {
   bottom: 20px;
   padding: 12px 18px;
   background: #fff;
-  border: 1px solid #dfe5d9;
-  box-shadow: 0 5px 15px #34432012;
+  border: 1px solid #e9d5ff;
+  box-shadow: 0 5px 15px #7c3aed12;
   border-radius: 8px;
   font-size: 11px;
   transform: rotate(4deg);
@@ -406,9 +407,9 @@ textarea:focus-visible {
   font-size: 11px;
   margin-left: 8px;
   border-radius: 5px;
-  background: #e9ede2;
+  background: #ede9fe;
   padding: 3px 7px;
-  color: #718268;
+  color: #7c3aed;
 }
 .section-title p {
   font-size: 11px;
@@ -449,7 +450,7 @@ textarea:focus-visible {
 .mini-line {
   width: 70%;
   height: 4px;
-  background: #d8e0d4;
+  background: #ede9fe;
   margin-bottom: 12px;
 }
 .mini-button {
@@ -487,14 +488,14 @@ textarea:focus-visible {
 .studio-empty {
   padding: 45px 20px;
   text-align: center;
-  border: 1px dashed #d4ddcf;
+  border: 1px dashed #d8b4fe;
   border-radius: 13px;
   background: #fff8;
-  color: #74826d;
+  color: #7c6aa8;
 }
 .studio-empty h3,
 .studio-empty h2 {
-  color: #334b3c;
+  color: #4c1d95;
   font-size: 21px;
   line-height: 1.3;
   font-weight: 500;
@@ -518,14 +519,14 @@ textarea:focus-visible {
   color: #973f32;
 }
 .studio-notice {
-  background: #eef4e8;
-  border: 1px solid #dce8cf;
-  color: #526c3f;
+  background: #ede9fe;
+  border: 1px solid #ddd6fe;
+  color: #5b21b6;
 }
 .studio-modal-backdrop {
   position: fixed;
   inset: 0;
-  background: #183a2c77;
+  background: #4c1d9577;
   z-index: 99;
   display: flex;
   align-items: center;
@@ -560,7 +561,7 @@ textarea:focus-visible {
   font-size: 12px;
   color: #2d4236;
   margin-top: 7px;
-  border: 1px solid #dce3d8;
+  border: 1px solid #e9d5ff;
   border-radius: 6px;
   padding: 10px;
   background: white;
@@ -623,14 +624,14 @@ textarea:focus-visible {
 .block-row {
   display: flex;
   align-items: center;
-  border: 1px solid #e2e7de;
+  border: 1px solid #e9d5ff;
   border-radius: 6px;
   margin-bottom: 7px;
   overflow: hidden;
 }
 .block-row.selected {
-  background: #eef4e5;
-  border-color: #91a578;
+  background: #ede9fe;
+  border-color: #a78bfa;
 }
 .block-row button {
   background: none;
@@ -649,16 +650,16 @@ textarea:focus-visible {
   white-space: nowrap;
   text-overflow: ellipsis;
   overflow: hidden;
-  color: #304735;
+  color: #4c1d95;
 }
 .block-settings {
-  border-top: 1px solid #e0e6db;
+  border-top: 1px solid #e9d5ff;
   padding-top: 20px;
   margin-top: 25px;
 }
 .editor-preview {
-  background: #e9ede7;
-  border: 1px solid #dbe2d7;
+  background: #ede9fe;
+  border: 1px solid #e9d5ff;
   border-radius: 12px;
   overflow: hidden;
   position: sticky;
@@ -679,7 +680,7 @@ textarea:focus-visible {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #82a174;
+  background: #a78bfa;
   margin-right: 5px;
 }
 .editor-preview header button {
@@ -689,8 +690,8 @@ textarea:focus-visible {
   letter-spacing: 0;
 }
 .editor-preview header button[aria-pressed="true"] {
-  background: #eaf0e2;
-  color: #476332;
+  background: #ede9fe;
+  color: #6d28d9;
 }
 .preview-frame {
   max-height: 75vh;
@@ -750,9 +751,9 @@ textarea:focus-visible {
   display: none;
 }
 .editor-controls .upload-control {
-  border: 1px dashed #a7ba97;
+  border: 1px dashed #a78bfa;
   padding: 12px;
-  color: #4c713b;
+  color: #7c3aed;
   text-align: center;
 }
 .editor-controls small {
@@ -779,8 +780,8 @@ textarea:focus-visible {
   align-items: center;
   justify-content: center;
   font-size: 40px;
-  color: #69824d;
-  background: #f0f4e8;
+  color: #7c3aed;
+  background: #ede9fe;
   border-radius: 8px;
   margin-bottom: 18px;
 }
@@ -815,11 +816,11 @@ textarea:focus-visible {
   gap: 10px;
   width: 100%;
   padding: 12px 6px;
-  border-bottom: 1px solid #edf0e7;
+  border-bottom: 1px solid #f3e8ff;
   text-align: left;
 }
 .thread-list > button.selected {
-  background: #edf3e4;
+  background: #ede9fe;
   border-radius: 7px;
 }
 .thread-list strong {
@@ -835,7 +836,7 @@ textarea:focus-visible {
 }
 .empty-orbit {
   font-size: 70px;
-  color: #9eaf85;
+  color: #c4b5fd;
   margin: 30px;
 }
 .conversation {
@@ -870,8 +871,8 @@ textarea:focus-visible {
 }
 .chat-bubble {
   align-self: flex-start;
-  border: 1px solid #e6ebdf;
-  background: #f7f9f3;
+  border: 1px solid #e9d5ff;
+  background: #faf5ff;
   border-radius: 10px;
   padding: 12px;
   max-width: 85%;
@@ -879,8 +880,8 @@ textarea:focus-visible {
 }
 .chat-bubble.mine {
   align-self: flex-end;
-  background: #edf3e4;
-  border-color: #dce7cb;
+  background: #ede9fe;
+  border-color: #ddd6fe;
 }
 .chat-bubble p {
   white-space: pre-wrap;
@@ -915,7 +916,7 @@ textarea:focus-visible {
 }
 .meeting-form {
   padding: 15px;
-  background: #f7f9f3;
+  background: #faf5ff;
   border-radius: 10px;
   margin-bottom: 20px;
 }
@@ -962,13 +963,13 @@ textarea:focus-visible {
 .empty-state h3 {
   font-size: 17px;
   margin: 12px;
-  color: #43563a;
+  color: #4c1d95;
 }
 .portal-shell {
   max-width: 950px;
   margin: 0 auto;
   padding: 45px 24px;
-  color: #253c2c;
+  color: #2e1065;
 }
 .portal-heading {
   padding: 40px 0;
@@ -1002,7 +1003,7 @@ textarea:focus-visible {
   margin-top: 20px;
 }
 .site-canvas {
-  --site-accent: #0f766e;
+  --site-accent: #7c3aed;
   background: #fffef9;
   color: #1f352d;
   overflow: hidden;
@@ -1049,7 +1050,7 @@ textarea:focus-visible {
 .site-hero {
   max-width: none;
   position: relative;
-  background: #eef1e2;
+  background: #ede9fe;
   padding: 100px max(55px, calc((100% - 990px) / 2));
   isolation: isolate;
 }
@@ -1072,7 +1073,7 @@ textarea:focus-visible {
 .hero-decoration {
   font-size: 300px;
   line-height: 1;
-  color: #c7d0a6;
+  color: #ddd6fe;
   position: absolute;
   right: 6%;
   top: 20%;
@@ -1089,15 +1090,15 @@ textarea:focus-visible {
 }
 .site-button.secondary {
   background: transparent;
-  border: 1px solid #c7d2b7;
+  border: 1px solid #ddd6fe;
   color: var(--site-accent) !important;
   margin-top: 20px;
 }
 .prompt-tile {
-  border: 1px solid #dde4d1;
+  border: 1px solid #e9d5ff;
   border-radius: 15px;
   padding: 35px;
-  background: #f7f9ef;
+  background: #faf5ff;
 }
 .prompt-tile p {
   font-family: monospace;
@@ -1113,8 +1114,8 @@ textarea:focus-visible {
 }
 .asset-empty {
   padding: 35px;
-  border: 1px dashed #c8d4bd;
-  color: #80936d;
+  border: 1px dashed #d8b4fe;
+  color: #7c3aed;
   border-radius: 8px;
   font-size: 12px;
 }
