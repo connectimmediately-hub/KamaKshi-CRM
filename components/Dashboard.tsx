@@ -51,7 +51,6 @@ export default function Dashboard({ email }: { email: string }) {
         rows.push(...((data || []) as Lead[]));
         if (!data || data.length < batchSize) break;
       }
-      // A concurrent insert may shift pages; keep each lead once.
       const unique = Array.from(
         new Map(rows.map((row) => [row.id, row])).values(),
       );
@@ -215,7 +214,6 @@ export default function Dashboard({ email }: { email: string }) {
   function exportCsv() {
     const cell = (value: string | null) => {
       let text = value || "";
-      // Prevent spreadsheet applications from treating contact data as formulas.
       if (/^[\s]*[=+@-]/.test(text) || /^[\t\r\n]/.test(text))
         text = "'" + text;
       return '"' + text.replace(/"/g, '""') + '"';
@@ -259,318 +257,112 @@ export default function Dashboard({ email }: { email: string }) {
   }
   const counts = (s: string) => leads.filter((l) => l.status === s).length;
   return (
-    <main className="max-w-7xl mx-auto p-5 md:p-8 space-y-6">
-      <header className="flex flex-wrap gap-3 justify-between items-center">
+    <main className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50">
+    <div className="max-w-7xl mx-auto p-5 md:p-8 space-y-6">
+      <header className="flex flex-wrap gap-3 justify-between items-center bg-white rounded-3xl shadow-lg border-2 border-purple-100 px-5 py-4">
         <div>
-          <h1 className="text-3xl font-bold text-teal-800">KamaKshiCRM</h1>
+          <h1 className="text-3xl font-black bg-gradient-to-r from-indigo-600 to-pink-500 bg-clip-text text-transparent">KamaKshiCRM ✨</h1>
           <p className="text-slate-500 text-sm">Signed in as {email}</p>
         </div>
-        <div className="flex gap-4">
-          <Link className="link" href="/studio">
-            Website Studio
-          </Link>
-          <Link className="link" href="/lead">
-            Public lead form
-          </Link>
-          <button className="link" onClick={logout}>
-            Log out
-          </button>
+        <div className="flex gap-4 flex-wrap">
+          <Link className="font-bold text-purple-600 underline" href="/studio">Website Studio</Link>
+          <Link className="font-bold text-purple-600 underline" href="/lead">Public lead form</Link>
+          <button className="bg-gray-100 font-bold px-4 py-2 rounded-full" onClick={logout}>Log out</button>
         </div>
       </header>
       <section className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {[
-          ["Total leads", leads.length],
-          ["New", counts("New")],
-          ["Qualified", counts("Qualified")],
-          ["Won", counts("Won")],
-        ].map(([title, value]) => (
-          <div className="card" key={title}>
-            <p className="text-slate-500">{title}</p>
-            <p className="text-3xl font-bold">{value}</p>
+          ["Total leads", leads.length, "from-indigo-500 to-purple-500"],
+          ["New", counts("New"), "from-purple-500 to-pink-500"],
+          ["Qualified", counts("Qualified"), "from-pink-500 to-orange-400"],
+          ["Won", counts("Won"), "from-green-500 to-teal-500"],
+        ].map(([title, value, grad]) => (
+          <div className="bg-white rounded-3xl shadow-lg border-2 border-purple-100 p-5" key={title as string}>
+            <p className="text-slate-500 font-bold">{title}</p>
+            <p className={`text-3xl font-black bg-gradient-to-r ${grad} bg-clip-text text-transparent`}>{value}</p>
           </div>
         ))}
       </section>
       {error && (
-        <p role="alert" className="p-3 bg-red-50 text-red-700 rounded">
+        <p role="alert" className="p-3 bg-red-50 text-red-700 rounded-xl border border-red-200">
           {error}
         </p>
       )}
       <section className="grid lg:grid-cols-3 gap-5">
-        <div className="card">
-          <h2 className="text-xl font-semibold mb-4">Add lead</h2>
+        <div className="bg-white rounded-3xl shadow-xl border-2 border-purple-100 p-5 h-fit">
+          <h2 className="text-xl font-black mb-4">Add lead ➕</h2>
           <form className="space-y-3" onSubmit={add}>
-            <label className="block">
+            <label className="block font-bold text-sm">
               Name *
-              <input
-                required
-                maxLength={150}
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-              />
+              <input required maxLength={150} value={name} onChange={(e) => setName(e.target.value)} className="w-full mt-1 border-2 border-purple-100 rounded-xl px-3 py-2 bg-purple-50/50 outline-none focus:border-purple-400" />
             </label>
-            <label className="block">
+            <label className="block font-bold text-sm">
               Email
-              <input
-                type="email"
-                value={leadEmail}
-                onChange={(e) => setLeadEmail(e.target.value)}
-              />
+              <input type="email" value={leadEmail} onChange={(e) => setLeadEmail(e.target.value)} className="w-full mt-1 border-2 border-purple-100 rounded-xl px-3 py-2 bg-purple-50/50 outline-none focus:border-purple-400" />
             </label>
-            <label className="block">
+            <label className="block font-bold text-sm">
               WhatsApp number
-              <input
-                type="tel"
-                value={whatsapp}
-                onChange={(e) => setWhatsapp(e.target.value)}
-                placeholder="+919876543210"
-              />
+              <input type="tel" value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} placeholder="+919876543210" className="w-full mt-1 border-2 border-purple-100 rounded-xl px-3 py-2 bg-purple-50/50 outline-none focus:border-purple-400" />
             </label>
-            <label className="block">
+            <label className="block font-bold text-sm">
               Notes
-              <textarea
-                value={notes}
-                onChange={(e) => setNotes(e.target.value)}
-              />
+              <textarea value={notes} onChange={(e) => setNotes(e.target.value)} className="w-full mt-1 border-2 border-purple-100 rounded-xl px-3 py-2 bg-purple-50/50 outline-none focus:border-purple-400" />
             </label>
-            <label className="flex gap-2 items-start text-sm">
-              <input
-                className="!w-auto mt-1"
-                type="checkbox"
-                checked={consent}
-                onChange={(e) => setConsent(e.target.checked)}
-              />
+            <label className="flex gap-2 items-start text-sm font-medium">
+              <input className="!w-auto mt-1 accent-purple-600" type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
               Contact explicitly opted in to marketing
             </label>
-            <button className="btn w-full" disabled={saving}>
+            <button className="bg-gradient-to-r from-indigo-600 to-pink-500 text-white font-bold py-3 rounded-xl w-full shadow-lg" disabled={saving}>
               {saving ? "Saving..." : "Save lead"}
             </button>
           </form>
         </div>
-        <div className="card lg:col-span-2 overflow-x-auto">
-          <div className="flex justify-between gap-3 items-center mb-4">
-            <h2 className="text-xl font-semibold">Leads</h2>
-            <input
-              className="!w-52"
-              aria-label="Search leads"
-              placeholder="Search leads"
-              value={query}
-              onChange={(e) => {
-                resetCopy();
-                setQuery(e.target.value);
-              }}
-            />
+        <div className="bg-white rounded-3xl shadow-xl border-2 border-purple-100 p-5 lg:col-span-2 overflow-x-auto">
+          <div className="flex justify-between gap-3 items-center mb-4 flex-wrap">
+            <h2 className="text-xl font-black">Leads 📋</h2>
+            <input className="!w-52 border-2 border-purple-100 rounded-xl px-3 py-2 bg-purple-50/50 outline-none" aria-label="Search leads" placeholder="Search leads 🔍" value={query} onChange={(e) => { resetCopy(); setQuery(e.target.value); }} />
           </div>
-          <section
-            className="mb-5 rounded-lg border border-teal-100 bg-teal-50 p-4 space-y-3"
-            aria-label="Lead selection and export"
-          >
+          <section className="mb-5 rounded-2xl border-2 border-purple-100 bg-gradient-to-r from-purple-50 to-pink-50 p-4 space-y-3" aria-label="Lead selection and export">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <strong className="text-sm text-teal-900">
-                {selected.length} selected · {emails.length} unique emails ·{" "}
-                {phones.length} unique numbers
+              <strong className="text-sm text-purple-900">
+                {selected.length} selected · {emails.length} unique emails · {phones.length} unique numbers
               </strong>
-              <button
-                type="button"
-                className="link text-sm"
-                disabled={loading}
-                onClick={() => void load()}
-              >
-                Refresh leads
-              </button>
+              <button type="button" className="font-bold text-purple-600 text-sm underline" disabled={loading} onClick={() => void load()}>Refresh leads</button>
             </div>
-            <label className="block text-xs text-slate-600">
+            <label className="block text-xs text-slate-600 font-bold">
               Show contacts
-              <select
-                className="mt-1"
-                value={consentFilter}
-                onChange={(e) => {
-                  resetCopy();
-                  setConsentFilter(e.target.value);
-                }}
-              >
+              <select className="mt-1 w-full border-2 border-purple-100 rounded-xl px-3 py-2 bg-white" value={consentFilter} onChange={(e) => { resetCopy(); setConsentFilter(e.target.value); }}>
                 <option value="all">All consent statuses</option>
                 <option value="opted">Opted in only</option>
               </select>
             </label>
             <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                className="border rounded px-3 py-2 bg-white text-xs"
-                disabled={loading || !filtered.length}
-                onClick={() => choose(filtered)}
-              >
-                Select all matching leads ({filtered.length})
-              </button>
-              <button
-                type="button"
-                className="border rounded px-3 py-2 bg-white text-xs"
-                disabled={loading || !filtered.some((l) => l.email?.trim())}
-                onClick={() => choose(filtered.filter((l) => l.email?.trim()))}
-              >
-                Select with email
-              </button>
-              <button
-                type="button"
-                className="border rounded px-3 py-2 bg-white text-xs"
-                disabled={
-                  loading ||
-                  !filtered.some((l) => /[0-9]/.test(l.whatsapp || ""))
-                }
-                onClick={() =>
-                  choose(filtered.filter((l) => /[0-9]/.test(l.whatsapp || "")))
-                }
-              >
-                Select with phone
-              </button>
-              <button
-                type="button"
-                className="border rounded px-3 py-2 bg-white text-xs"
-                disabled={loading || !selected.length}
-                onClick={() => choose([])}
-              >
-                Clear selection
-              </button>
+              <button type="button" className="border-2 border-purple-100 rounded-full px-3 py-2 bg-white text-xs font-bold" disabled={loading || !filtered.length} onClick={() => choose(filtered)}>Select all matching leads ({filtered.length})</button>
+              <button type="button" className="border-2 border-purple-100 rounded-full px-3 py-2 bg-white text-xs font-bold" disabled={loading || !filtered.some((l) => l.email?.trim())} onClick={() => choose(filtered.filter((l) => l.email?.trim()))}>Select with email</button>
+              <button type="button" className="border-2 border-purple-100 rounded-full px-3 py-2 bg-white text-xs font-bold" disabled={loading || !filtered.some((l) => /[0-9]/.test(l.whatsapp || ""))} onClick={() => choose(filtered.filter((l) => /[0-9]/.test(l.whatsapp || "")))}>Select with phone</button>
+              <button type="button" className="border-2 border-purple-100 rounded-full px-3 py-2 bg-white text-xs font-bold" disabled={loading || !selected.length} onClick={() => choose([])}>Clear selection</button>
             </div>
             <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                className="btn text-xs"
-                disabled={loading || !emails.length}
-                onClick={() => void copyContacts(emails, "email addresses")}
-              >
-                Copy emails ({emails.length})
-              </button>
-              <button
-                type="button"
-                className="btn text-xs"
-                disabled={loading || !phones.length}
-                onClick={() => void copyContacts(phones, "contact numbers")}
-              >
-                Copy numbers ({phones.length})
-              </button>
-              <button
-                type="button"
-                className="btn text-xs"
-                disabled={loading || !selected.length}
-                onClick={exportCsv}
-              >
-                Export selected CSV
-              </button>
+              <button type="button" className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold px-4 py-2 rounded-full text-xs shadow" disabled={loading || !emails.length} onClick={() => void copyContacts(emails, "email addresses")}>Copy emails ({emails.length})</button>
+              <button type="button" className="bg-gradient-to-r from-purple-600 to-pink-500 text-white font-bold px-4 py-2 rounded-full text-xs shadow" disabled={loading || !phones.length} onClick={() => void copyContacts(phones, "contact numbers")}>Copy numbers ({phones.length})</button>
+              <button type="button" className="bg-gradient-to-r from-pink-500 to-orange-400 text-white font-bold px-4 py-2 rounded-full text-xs shadow" disabled={loading || !selected.length} onClick={exportCsv}>Export selected CSV</button>
             </div>
-            <p className="text-xs text-slate-600">
-              Selection applies to matching leads, including search and consent
-              filters. Previously selected leads stay selected when filters
-              change: {selected.length - selectedVisible} currently hidden.
-              Clear selection to start again. Copy lists skip blanks and remove
-              duplicate contacts; CSV keeps one row per selected lead. Nothing
-              is sent automatically.
-            </p>
-            {bulkMessage && (
-              <p role="status" className="text-sm text-teal-900">
-                {bulkMessage}
-              </p>
-            )}
+            <p className="text-xs text-slate-600">Selection applies to matching leads, including search and consent filters. Previously selected leads stay selected when filters change: {selected.length - selectedVisible} currently hidden. Clear selection to start again. Copy lists skip blanks and remove duplicate contacts; CSV keeps one row per selected lead. Nothing is sent automatically.</p>
+            {bulkMessage && (<p role="status" className="text-sm text-purple-900 font-bold">{bulkMessage}</p>)}
             {manualCopy && (
-              <label className="block text-xs">
-                Copy these contacts
-                <textarea
-                  ref={copyRef}
-                  className="mt-2 font-mono text-sm"
-                  rows={5}
-                  readOnly
-                  value={manualCopy}
-                  onFocus={(e) => e.target.select()}
-                />
-              </label>
+              <label className="block text-xs font-bold">Copy these contacts<textarea ref={copyRef} className="mt-2 font-mono text-sm w-full border-2 border-purple-100 rounded-xl p-3" rows={5} readOnly value={manualCopy} onFocus={(e) => e.target.select()} /></label>
             )}
           </section>
-          {loading ? (
-            <p>Loading...</p>
-          ) : filtered.length === 0 ? (
-            <p className="text-slate-500">No leads found.</p>
-          ) : (
+          {loading ? (<p>Loading...</p>) : filtered.length === 0 ? (<p className="text-slate-500">No leads found.</p>) : (
             <table className="w-full text-sm text-left">
-              <thead>
-                <tr className="border-b">
-                  <th className="p-2 w-10">
-                    <input
-                      ref={selectAllRef}
-                      type="checkbox"
-                      className="!w-auto"
-                      aria-label="Select all matching leads"
-                      checked={allVisibleSelected}
-                      onChange={toggleVisible}
-                    />
-                  </th>
-                  <th className="p-2">Contact</th>
-                  <th className="p-2">Status</th>
-                  <th className="p-2">Actions</th>
-                </tr>
-              </thead>
+              <thead><tr className="border-b"><th className="p-2 w-10"><input ref={selectAllRef} type="checkbox" className="!w-auto accent-purple-600" aria-label="Select all matching leads" checked={allVisibleSelected} onChange={toggleVisible} /></th><th className="p-2">Contact</th><th className="p-2">Status</th><th className="p-2">Actions</th></tr></thead>
               <tbody>
                 {filtered.map((l) => (
-                  <tr
-                    key={l.id}
-                    className={`border-b align-top ${selectedIds.has(l.id) ? "bg-teal-50" : ""}`}
-                  >
-                    <td className="p-2">
-                      <input
-                        type="checkbox"
-                        className="!w-auto"
-                        aria-label={`Select ${l.name}`}
-                        checked={selectedIds.has(l.id)}
-                        onChange={() => toggleLead(l.id)}
-                      />
-                    </td>
-                    <td className="p-2">
-                      <strong>{l.name}</strong>
-                      <div>{l.email || "—"}</div>
-                      <div>{l.whatsapp || "—"}</div>
-                      <small className="text-slate-500">
-                        {l.source} · {l.consent_status}
-                      </small>
-                    </td>
-                    <td className="p-2">
-                      <select
-                        aria-label={`Status for ${l.name}`}
-                        value={l.status}
-                        onChange={(e) => update(l.id, e.target.value)}
-                      >
-                        {statuses.map((s) => (
-                          <option key={s}>{s}</option>
-                        ))}
-                      </select>
-                    </td>
-                    <td className="p-2">
-                      <div className="flex flex-col gap-2">
-                        {l.consent_status === "Opted in" && l.whatsapp && (
-                          <a
-                            className="link"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            href={`https://wa.me/${l.whatsapp.replace(/\D/g, "")}`}
-                          >
-                            WhatsApp
-                          </a>
-                        )}
-                        {l.consent_status === "Opted in" && l.email && (
-                          <a
-                            className="link"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(l.email)}`}
-                          >
-                            Email
-                          </a>
-                        )}
-                        <button
-                          className="text-red-700 text-left underline"
-                          onClick={() => remove(l.id)}
-                        >
-                          Delete
-                        </button>
-                      </div>
-                    </td>
+                  <tr key={l.id} className={`border-b align-top ${selectedIds.has(l.id) ? "bg-purple-50" : ""}`}>
+                    <td className="p-2"><input type="checkbox" className="!w-auto accent-purple-600" aria-label={`Select ${l.name}`} checked={selectedIds.has(l.id)} onChange={() => toggleLead(l.id)} /></td>
+                    <td className="p-2"><strong>{l.name}</strong><div>{l.email || "—"}</div><div>{l.whatsapp || "—"}</div><small className="text-slate-500">{l.source} · {l.consent_status}</small></td>
+                    <td className="p-2"><select aria-label={`Status for ${l.name}`} value={l.status} onChange={(e) => update(l.id, e.target.value)} className="border-2 border-purple-100 rounded-lg px-2 py-1 bg-purple-50/50">{statuses.map((s) => (<option key={s}>{s}</option>))}</select></td>
+                    <td className="p-2"><div className="flex flex-col gap-2">{l.consent_status === "Opted in" && l.whatsapp && (<a className="font-bold text-purple-600 underline" target="_blank" rel="noopener noreferrer" href={`https://wa.me/${l.whatsapp.replace(/\D/g, "")}`}>WhatsApp</a>)}{l.consent_status === "Opted in" && l.email && (<a className="font-bold text-purple-600 underline" target="_blank" rel="noopener noreferrer" href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(l.email)}`}>Email</a>)}<button className="text-red-600 text-left underline font-bold" onClick={() => remove(l.id)}>Delete</button></div></td>
                   </tr>
                 ))}
               </tbody>
@@ -578,6 +370,7 @@ export default function Dashboard({ email }: { email: string }) {
           )}
         </div>
       </section>
+    </div>
     </main>
   );
 }
