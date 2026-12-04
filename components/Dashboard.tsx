@@ -26,3 +26,4 @@ export default function Dashboard({ email }: { email: string }) {
     </main>
   );
 }
+// fixed
