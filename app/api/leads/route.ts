@@ -70,6 +70,34 @@ function buildCalendlyBookingUrl(
   }
 }
 
+// ===== ALL LEADS - SIRF ADMIN + 9492667641 KE LIYE =====
+export async function GET(req: NextRequest) {
+  const phone = req.headers.get("x-user-phone") || "";
+  const role = req.headers.get("x-user-role") || "";
+  const email = req.headers.get("x-user-email") || "";
+
+  const isAllowed =
+    role === "admin" ||
+    email === "connectimmediately@gmail.com" ||
+    phone === "+919492667641" ||
+    phone === "9492667641";
+
+  if (!isAllowed) {
+    return NextResponse.json({ error: "Not allowed" }, { status: 403 });
+  }
+
+  const { data, error } = await supabase
+    .from("leads")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    return NextResponse.json({ error: error.message }, { status: 500 });
+  }
+
+  return NextResponse.json({ leads: data });
+}
+
 export async function POST(req: NextRequest) {
   try {
     const body = (await req.json()) as LeadPayload;
