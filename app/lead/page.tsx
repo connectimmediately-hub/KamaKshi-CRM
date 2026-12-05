@@ -1,41 +1,63 @@
-"use client";
-import Link from 'next/link';
-import { useState } from 'react';
+import { redirect } from 'next/navigation';
+import { createClient } from '@/utils/supabase/server';
 
-export default function Lead(){
-  const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [msg, setMsg] = useState('');
+export default async function LeadsPage() {
+  const sb = await createClient();
+  const { data: { user } } = await sb.auth.getUser();
+  if (!user) redirect('/login');
+
+  const email = user.email || '';
+  const phone = (user.user_metadata as any)?.phone || (user.user_metadata as any)?.phone_whatsapp || '';
+
+  const isAllowed =
+    email === 'connectimmediately@gmail.com' ||
+    phone === '+919492667641' ||
+    phone === '9492667641';
+
+  if (!isAllowed) {
+    return (
+      <main style={{ padding: 20, fontFamily: "sans-serif", textAlign: "center" }}>
+        <h1>Not Allowed</h1>
+        <p>Sirf Admin dekh sakta hai.</p>
+        <a href="/dashboard">← Back to Dashboard</a>
+      </main>
+    );
+  }
+
+  const { data: leads } = await sb
+    .from("leads")
+    .select("*")
+    .order("created_at", { ascending: false });
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 p-4 sm:p-6">
-      <div className="max-w-md mx-auto">
-        <Link href="/" className="font-bold text-purple-600">← KamaKshiCRM</Link>
+    <main style={{ padding: 20, fontFamily: "sans-serif", maxWidth: 900, margin: "0 auto" }}>
+      <a href="/dashboard" style={{ fontWeight: 700, color: "#7c3aed", textDecoration: "none" }}>← Dashboard</a>
+      <h1 style={{ fontSize: 28, fontWeight: 800, marginTop: 10 }}>All Leads ({leads?.length || 0})</h1>
 
-        <div className="bg-white rounded-3xl shadow-xl border-2 border-purple-100 p-6 mt-4">
-          <h1 className="text-3xl font-black text-gray-900">Try 4 Games Free</h1>
-          <p className="text-lg font-bold bg-gradient-to-r from-indigo-600 to-pink-500 bg-clip-text text-transparent mt-2">
-            Unlock additional games for ₹156 — one-time payment.
-          </p>
-          <p className="text-slate-600 mt-3">Enjoy online games with family and friends. Try four games without payment, then choose whether to unlock more.</p>
+      <div style={{ display: "grid", gap: 12, marginTop: 20 }}>
+        {(leads || []).map((lead: any) => {
+          const rawPhone = (lead.phone_whatsapp || "").replace(/\D/g, "").replace(/^91/, "");
+          const waLink = `https://wa.me/91${rawPhone}`;
+          const telLink = `tel:+91${rawPhone}`;
 
-          <button className="w-full bg-gradient-to-r from-indigo-600 to-pink-500 text-white font-bold py-3 rounded-xl mt-5 shadow-lg">Play 4 Free Games 🎮</button>
+          return (
+            <div key={lead.id} style={{ background: "white", border: "2px solid #e9d5ff", borderRadius: 16, padding: 16 }}>
+              <div style={{ fontWeight: 800, fontSize: 18 }}>{lead.full_name}</div>
+              <div style={{ color: "#666", fontSize: 14 }}>{lead.email} • Score: {lead.lead_score} • {lead.tier}</div>
+              <div style={{ color: "#666", fontSize: 14, marginTop: 4 }}>{lead.message || lead.ai_summary || ""}</div>
 
-          <h2 className="text-xl font-black mt-6">Request games details</h2>
-          <p className="text-sm text-slate-500 mt-1">This enquiry form is for adults aged 18 or older. Please provide your own contact details, not a child&apos;s. You can try the free games without completing this form.</p>
-
-          <label className="block font-bold mt-5 mb-1">Your name *</label>
-          <input value={name} onChange={(e)=>setName(e.target.value)} placeholder="Enter your name" className="w-full border-2 border-purple-100 rounded-xl px-3 py-3 bg-purple-50/50 outline-none focus:border-purple-400" />
-
-          <label className="block font-bold mt-4 mb-1">Phone Number *</label>
-          <input value={phone} onChange={(e)=>setPhone(e.target.value)} placeholder="Enter phone number" className="w-full border-2 border-purple-100 rounded-xl px-3 py-3 bg-purple-50/50 outline-none focus:border-purple-400" />
-
-          <label className="block font-bold mt-4 mb-1">Message</label>
-          <textarea value={msg} onChange={(e)=>setMsg(e.target.value)} placeholder="Which games do you want?" className="w-full border-2 border-purple-100 rounded-xl px-3 py-3 bg-purple-50/50 outline-none focus:border-purple-400 h-20" />
-
-          <button className="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold py-3 rounded-xl mt-5 shadow-lg">Submit Request →</button>
-          <p className="text-center text-xs text-slate-400 mt-3">We will contact you soon ✨</p>
-        </div>
+              {/* CONTACT NUMBERS CONNECTED */}
+              <div style={{ display: "flex", gap: 10, marginTop: 12, flexWrap: "wrap" }}>
+                <a href={waLink} target="_blank" style={{ background: "#25D366", color: "white", padding: "8px 14px", borderRadius: 10, fontWeight: 700, textDecoration: "none" }}>
+                  WhatsApp: {lead.phone_whatsapp || "No Number"}
+                </a>
+                <a href={telLink} style={{ background: "#7c3aed", color: "white", padding: "8px 14px", borderRadius: 10, fontWeight: 700, textDecoration: "none" }}>
+                  📞 Call
+                </a>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </main>
   );
