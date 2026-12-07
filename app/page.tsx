@@ -29,24 +29,36 @@ export default function Home(){
 
         <section className="py-10 text-center">
           <span className="bg-yellow-300 text-black text-xs font-bold px-3 py-1.5 rounded-full">🎓 1st to 12th Std Admissions OPEN</span>
-          {/* TITLE CHANGED HERE */}
           <h1 className="text-4xl sm:text-5xl font-black mt-5 leading-tight text-gray-900">
             AI Tools and Tuitions<br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500">an Education Learning</span>
           </h1>
-          <p className="text-lg text-slate-600 mt-4 mb-8">A simple CRM for consent-based lead capture and sales follow-up.</p>
+          <p className="text-lg text-slate-600 mt-4 mb-8">Tuitions, Games, Website, Studio aur AI Tools - sab kuch ek hi jagah.</p>
           <div className="flex justify-center gap-3 mb-10 flex-wrap">
             <Link className="bg-gradient-to-r from-indigo-600 to-pink-500 text-white font-bold px-6 py-3 rounded-full shadow-lg" href="/lead">Contact us 📞</Link>
             <button className="bg-white border-2 border-purple-200 font-bold px-6 py-3 rounded-full" onClick={() => setShowLogin(true)}>Open dashboard</button>
+            <Link className="bg-white border-2 border-purple-200 font-bold px-6 py-3 rounded-full" href="/demo">See Demo</Link>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-left">
             <div className="bg-white rounded-3xl overflow-hidden shadow-xl border-2 border-purple-100">
               <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80" alt="Tuitions and Education" className="w-full h-56 object-cover" />
-              <div className="p-5"><span className="bg-indigo-100 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full">📚 TUITIONS</span><h3 className="text-xl font-bold mt-3">Tuitions and Education</h3><p className="text-sm text-slate-500 mt-1">1st to 12th Std - All Subjects</p></div>
+              <div className="p-5"><span className="bg-indigo-100 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full">📚 TUITIONS</span><h3 className="text-xl font-bold mt-3">Tuitions and Education</h3><p className="text-sm text-slate-500 mt-1">1st to 12th Std - All Subjects - ₹500 / month</p></div>
             </div>
             <div className="bg-white rounded-3xl overflow-hidden shadow-xl border-2 border-pink-100">
               <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80" alt="AI Tutorials" className="w-full h-56 object-cover" />
-              <div className="p-5"><span className="bg-pink-100 text-pink-700 text-xs font-bold px-3 py-1 rounded-full">🤖 AI TUTORIALS</span><h3 className="text-xl font-bold mt-3">AI Tutorials</h3><p className="text-sm text-slate-500 mt-1">Learn AI Tools, ChatGPT, Coding</p></div>
+              <div className="p-5"><span className="bg-pink-100 text-pink-700 text-xs font-bold px-3 py-1 rounded-full">🤖 AI TUTORIALS</span><h3 className="text-xl font-bold mt-3">AI Tutorials</h3><p className="text-sm text-slate-500 mt-1">Learn AI Tools, ChatGPT, Coding - ₹3999 / course</p></div>
+            </div>
+            <div className="bg-white rounded-3xl overflow-hidden shadow-xl border-2 border-blue-100">
+              <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&q=80" alt="Website" className="w-full h-56 object-cover" />
+              <div className="p-5"><span className="bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full">🌐 WEBSITE</span><h3 className="text-xl font-bold mt-3">Website</h3><p className="text-sm text-slate-500 mt-1">Business, School, Shop ke liye Website - ₹999 / website</p></div>
+            </div>
+            <div className="bg-white rounded-3xl overflow-hidden shadow-xl border-2 border-amber-100">
+              <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&q=80" alt="Studio" className="w-full h-56 object-cover" />
+              <div className="p-5"><span className="bg-amber-100 text-amber-700 text-xs font-bold px-3 py-1 rounded-full">🎨 STUDIO</span><h3 className="text-xl font-bold mt-3">Studio</h3><p className="text-sm text-slate-500 mt-1">Poster, Reels, Logo Design - ₹499 / design</p></div>
+            </div>
+            <div className="bg-white rounded-3xl overflow-hidden shadow-xl border-2 border-green-100 md:col-span-2">
+              <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&q=80" alt="Games" className="w-full h-56 object-cover" />
+              <div className="p-5"><span className="bg-green-100 text-green-700 text-xs font-bold px-3 py-1 rounded-full">🎮 GAMES</span><h3 className="text-xl font-bold mt-3">Games</h3><p className="text-sm text-slate-500 mt-1">Learning + Fun Games - Maths, Memory, Mind Games - ₹256 / month</p></div>
             </div>
           </div>
         </section>
