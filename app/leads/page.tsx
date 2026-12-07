@@ -1,40 +1,65 @@
 "use client";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
-export default function AllLeadsPage() {
-  const [leads, setLeads] = useState<any[]>([]);
+type Lead = {
+  id: string;
+  name?: string;
+  email?: string;
+  phone?: string;
+  score?: number | null;
+  created_at?: string;
+};
+
+export default function AllLeads() {
+  const [leads, setLeads] = useState<Lead[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
 
   useEffect(() => {
-    async function load() {
-      const res = await fetch("/api/leads", { credentials: "include" });
-      const data = await res.json();
-      if (!res.ok) setError(data.error || "Not allowed");
-      else setLeads(data.leads || []);
-      setLoading(false);
-    }
-    load();
+    fetch("/api/leads")
+      .then((r) => r.json())
+      .then((d) => {
+        setLeads(d.leads || []);
+        setLoading(false);
+      });
   }, []);
 
-  if (loading) return <p style={{padding: 20}}>Loading leads... ⏳</p>;
-  if (error) return <p style={{padding: 20, color: "red"}}>Error: {error}</p>;
+  if (loading) return <p className="p-6 text-center">Loading leads...</p>;
 
   return (
-    <main style={{ padding: 20, fontFamily: "sans-serif", maxWidth: 800, margin: "0 auto" }}>
-      <h1 style={{ fontSize: 28, fontWeight: 800 }}>All Leads ({leads.length})</h1>
-      <a href="/dashboard">← Back to Dashboard</a>
-      <div style={{ display: "grid", gap: 12, marginTop: 20 }}>
-        {leads.length === 0 && <p>Abhi koi lead nahi hai.</p>}
-        {leads.map((l: any) => (
-          <div key={l.id} style={{ background: "white", border: "1px solid #eee", padding: 16, borderRadius: 16 }}>
-            <b>{l.full_name}</b> - Score: {l.lead_score} | {l.tier}<br/>
-            {l.email} | {l.phone_whatsapp || ""}<br/>
-            <span style={{color:"#666"}}>{l.role_or_company || ""} - {l.message || ""}</span><br/>
-            <span style={{color:"#7c3aed", fontSize: 13}}>{l.ai_summary || ""}</span>
-          </div>
-        ))}
+    <div className="min-h-screen bg-[#EDEBFF] p-4">
+      <div className="max-w-2xl mx-auto">
+        <h1 className="text-2xl font-black text-center">All Leads ({leads.length})</h1>
+        <Link href="/dashboard" className="block text-center text-sm font-bold mt-1">
+          ← Back to Dashboard
+        </Link>
+
+        <div className="space-y-3 mt-4">
+          {leads.map((l) => (
+            <div key={l.id} className="bg-white rounded-2xl p-4 shadow-sm">
+              <div className="flex justify-between items-start gap-2">
+                <p className="font-bold text-[16px]">{l.name || "No Name"}</p>
+                {l.score != null && (
+                  <span className="bg-purple-100 text-purple-700 text-xs font-bold px-2 py-1 rounded-full whitespace-nowrap">
+                    Score: {l.score}
+                  </span>
+                )}
+              </div>
+              {l.email && <p className="text-sm text-gray-600 mt-1 break-all">{l.email}</p>}
+              {l.phone && <p className="text-sm text-gray-600">{l.phone}</p>}
+              {l.created_at && (
+                <p className="text-xs text-gray-400 mt-1">
+                  {new Date(l.created_at).toLocaleDateString("en-IN")}
+                </p>
+              )}
+            </div>
+          ))}
+        </div>
+
+        {leads.length === 0 && (
+          <p className="text-center mt-10 text-gray-500">No leads yet. New Lead se add karo.</p>
+        )}
       </div>
-    </main>
+    </div>
   );
 }
