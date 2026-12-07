@@ -10,7 +10,7 @@ export default async function Page() {
   if (!user) redirect("/login");
 
   return (
-    <div className="w-full min-h-screen bg-white overflow-x-hidden lg:pl-[280px]">
+    <div className="fixed inset-0 z-50 bg-white overflow-y-auto">
       <Studio userId={user.id} email={user.email || ""} />
     </div>
   );
