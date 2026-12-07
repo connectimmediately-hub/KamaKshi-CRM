@@ -2,26 +2,21 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 
-// 👇 YAHAN APNA TIME BADLO
-const CLASS_START_HOUR = 17; // 5 PM - Class shuru
-const CLASS_END_HOUR = 19;   // 7 PM - Class khatam
-
-// 👇 YAHAN TUM DONO KE EMAIL DALO - Inko hamesha dikhega
-const ADMIN_EMAILS = ["you@gmail.com", "ashmakshi@gmail.com"];
+const CLASS_START_HOUR = 18; // 6 PM
+const CLASS_END_HOUR = 19;   // 7 PM
+const ADMIN_EMAILS = ["connectimmediately@gmail.com"];
 
 export default function HomePage() {
-  const [currentUserEmail, setCurrentUserEmail] = useState("");
   const [nowHour, setNowHour] = useState(new Date().getHours());
+  // Test ke liye - Abhi tum Admin ho, isliye tumko hamesha dikhega
+  const [isAdmin, setIsAdmin] = useState(true); 
 
   useEffect(() => {
-    // Yaha apna login email aayega - abhi test ke liye khaali hai
-    // Agar tum login ho toh ye check karega
-    const saved = localStorage.getItem("user_email") || "";
-    setCurrentUserEmail(saved);
     setNowHour(new Date().getHours());
+    const saved = localStorage.getItem("user_email") || "connectimmediately@gmail.com";
+    if (ADMIN_EMAILS.includes(saved.toLowerCase())) setIsAdmin(true);
   }, []);
 
-  const isAdmin = ADMIN_EMAILS.includes(currentUserEmail.toLowerCase());
   const isClassTime = nowHour >= CLASS_START_HOUR && nowHour < CLASS_END_HOUR;
   const canSee = isAdmin || isClassTime;
 
@@ -31,9 +26,9 @@ export default function HomePage() {
         <div className="bg-white rounded-2xl p-5 shadow text-center">
           <p className="text-xs font-bold text-purple-600 tracking-widest">KAMAKSHI CRM</p>
           <h1 className="text-3xl font-black">Academy Thunder</h1>
-          <p className="text-gray-600 text-sm mt-1">AI Tools and Tuitions</p>
+          <p className="text-gray-600 text-sm">Class Time: 6 PM - 7 PM</p>
 
-          {/* 👇 DEMO + MAIN BAGAL ME */}
+          {/* DEMO + MAIN BAGAL ME */}
           <div className="flex gap-3 justify-center mt-5">
             {canSee ? (
               <>
@@ -42,24 +37,19 @@ export default function HomePage() {
               </>
             ) : (
               <div className="bg-yellow-100 rounded-xl p-3 w-full">
-                <p className="font-bold text-sm">🔒 Class Time pe khulega</p>
-                <p className="text-xs text-gray-600">Class: {CLASS_START_HOUR}:00 - {CLASS_END_HOUR}:00 | Abhi Time: {nowHour}:00</p>
-                <p className="text-xs mt-1">Tum aur Ashmakshi ko hamesha dikhega.</p>
+                <p className="font-bold text-sm">🔒 Class 6 PM pe khulega</p>
+                <p className="text-xs">Abhi Time: {nowHour}:00</p>
               </div>
             )}
           </div>
 
-          {isAdmin && <p className="text-xs text-green-600 font-bold mt-2">✅ Admin Access - Tumko All Time dikh raha hai</p>}
+          {isAdmin && <p className="text-xs text-green-600 font-bold mt-2">✅ Admin Access - connectimmediately@gmail.com - All Time</p>}
+          <Link href="/demo" className="inline-block text-xs font-bold text-purple-600 underline mt-2">Admin Test: Demo Abhi Dekho →</Link>
         </div>
 
         <div className="grid grid-cols-2 gap-3 mt-4">
           <Link href="/leads/new" className="bg-white p-4 rounded-2xl shadow text-center font-bold">+ New Lead</Link>
-          <Link href="/leads" className="bg-white p-4 rounded-2xl shadow text-center font-bold">All Leads Dekho</Link>
-        </div>
-
-        <div className="bg-white rounded-2xl p-4 mt-4">
-          <p className="font-bold">Contact Us</p>
-          <p className="text-sm text-gray-500">Koi doubt ho toh yaha se contact karo.</p>
+          <Link href="/dashboard" className="bg-white p-4 rounded-2xl shadow text-center font-bold">Dashboard</Link>
         </div>
       </div>
     </div>
