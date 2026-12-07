@@ -1,55 +1,42 @@
-export default function Demo() {
+"use client";
+import Link from "next/link";
+
+const subjects = [
+  { name: "Maths", emoji: "🧮", notes: "Tables, Algebra, Geometry" },
+  { name: "Science", emoji: "🔬", notes: "Physics + Chemistry + Biology" },
+  { name: "English", emoji: "📖", notes: "Grammar, Stories" },
+  { name: "Telugu", emoji: "✍️", notes: "Vyakaranam + Padyalu" },
+  { name: "Hindi", emoji: "📚", notes: "Vyakaran + Path" },
+  { name: "Social", emoji: "🌍", notes: "History + Geography" },
+];
+
+export default function DemoPage() {
   return (
-    <div style={{ fontFamily: 'Arial', background: '#FFF7ED', minHeight: '100vh', textAlign: 'center', paddingBottom: 20 }}>
-      <div style={{ background: '#000', color: '#fff', padding: 8, fontWeight: 'bold' }}>🔥 DEMO VERSION - AshmaKshi 🔥</div>
-      <div style={{ background: '#7C3AED', color: '#fff', padding: 35, borderRadius: '0 0 30px 30px' }}>
-        <h1>✨ AshmaKshi ✨</h1>
-        <h1>Learn, Play, Grow With AI</h1>
-        <p>Tuitions, Games aur AI Tools - sab kuch ek hi jagah.</p>
-      </div>
+    <div className="min-h-screen bg-[#F3F0FF] p-4">
+      <div className="max-w-3xl mx-auto">
+        <div className="flex justify-between items-center">
+          <Link href="/" className="text-sm font-bold">← Back</Link>
+          {/* 👇 GEMINI BUTTON - DEMO ME */}
+          <a href="https://gemini.google.com" target="_blank" className="bg-gradient-to-r from-purple-600 to-blue-500 text-white font-bold px-4 py-2 rounded-full text-sm">✨ Connect Gemini</a>
+        </div>
 
-      {/* WEBSITE */}
-      <div style={{ background: '#fff', margin: 15, padding: 20, borderRadius: 20, textAlign: 'left' }}>
-        <h3>🌐 Website</h3>
-        <p>Apni khud ki Website banao - Business, School, Shop ke liye</p>
-        <p style={{ color: '#7C3AED', fontSize: 22, fontWeight: 'bold' }}>₹999 / website</p>
-        <p>✅ 1 Page Website ✅ WhatsApp Button ✅ Mobile Friendly</p>
-      </div>
+        <div className="bg-white rounded-2xl p-5 mt-3 shadow">
+          <p className="text-xs font-bold text-purple-600">DEMO - TUITION 1</p>
+          <h1 className="text-3xl font-black">Demo Notes</h1>
+          <p className="text-gray-600 text-sm">Abhi Demo dekh rahe ho - Kal Subah Asli Demo isi tarah hoga.</p>
+          <p className="bg-green-100 text-green-700 font-bold text-xs px-3 py-2 rounded-full inline-block mt-2">● LIVE - Admin ne Start kiya</p>
+        </div>
 
-      {/* STUDIO */}
-      <div style={{ background: '#fff', margin: 15, padding: 20, borderRadius: 20, textAlign: 'left' }}>
-        <h3>🎨 Studio</h3>
-        <p>Photo, Video aur Poster Studio</p>
-        <p style={{ color: '#7C3AED', fontSize: 22, fontWeight: 'bold' }}>₹499 / design</p>
-        <p>✅ Poster Design ✅ Reels / Video ✅ Logo Design</p>
-      </div>
-
-      {/* GAMES */}
-      <div style={{ background: '#fff', margin: 15, padding: 20, borderRadius: 20, textAlign: 'left' }}>
-        <h3>🎮 Games</h3>
-        <p>Learning + Fun Games</p>
-        <p style={{ color: '#7C3AED', fontSize: 22, fontWeight: 'bold' }}>₹256 / month</p>
-        <p>✅ Mind Games ✅ Maths Games ✅ Memory Games</p>
-      </div>
-
-      {/* TUITIONS + AI */}
-      <div style={{ background: '#fff', margin: 15, padding: 20, borderRadius: 20, textAlign: 'left' }}>
-        <h3>📚 Tuitions - ₹500 / month</h3>
-        <p>Class 1st to 10th - Sab Subjects</p>
-        <h3>🤖 AI Tools - ₹3999 / course</h3>
-        <p>ChatGPT, Photo/Video, Future Skills</p>
-      </div>
-
-      <div style={{ background: '#fff', margin: 15, padding: 20, borderRadius: 20, border: '2px solid #F59E0B' }}>
-        <h3>🔥 Combo - Best Deal</h3>
-        <p>Tuitions + Games + AI</p>
-        <p><s>₹4755</s> <span style={{ color: '#7C3AED', fontSize: 22, fontWeight: 'bold' }}>₹3999 Only</span></p>
-      </div>
-
-      <div style={{ background: '#fff', margin: 15, padding: 20, borderRadius: 20 }}>
-        <h2>Join AshmaKshi Now! (DEMO)</h2>
-        <p>📞 +91 9492667641<br/>📧 connectimmediately@gmail.com<br/>📍 Hyderabad, Telangana | © 2026 AshmaKshi</p>
-        <a href="https://wa.me/919492667641?text=Hi AshmaKshi! Join Karna Hai" style={{ background: '#22C55E', color: '#fff', padding: 14, borderRadius: 12, display: 'block', fontWeight: 'bold', textDecoration: 'none' }}>WhatsApp pe Join Karo</a>
+        <div className="grid grid-cols-2 gap-3 mt-4">
+          {subjects.map((s) => (
+            <div key={s.name} className="bg-white rounded-2xl p-4 shadow">
+              <p className="text-3xl">{s.emoji}</p>
+              <p className="font-black">{s.name}</p>
+              <p className="text-xs text-gray-500">{s.notes}</p>
+              <button className="bg-black text-white text-xs font-bold px-3 py-2 rounded-full mt-2">View Notes →</button>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
