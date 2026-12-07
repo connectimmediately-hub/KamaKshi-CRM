@@ -5,9 +5,9 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-[#F3F0FF] p-4">
       <div className="max-w-3xl mx-auto">
-        {/* 👇 KAL SUBAH 9 AM BANNER */}
+        {/*  KAL SUBAH 9 AM BANNER */}
         <div className="bg-gradient-to-r from-purple-600 to-blue-500 text-white rounded-2xl p-4 shadow text-center">
-          <p className="font-black text-lg">🔔 Kal Subah 9 AM - Demo Hai!</p>
+          <p className="font-black text-lg"> Kal Subah 9 AM - Demo Hai!</p>
           <p className="text-xs opacity-90">3 Tuitions - Ek ke baad Ek - Demo + Main dono khulenge</p>
         </div>
 
@@ -18,10 +18,10 @@ export default function HomePage() {
 
           {/* DEMO + MAIN BAGAL ME */}
           <div className="flex gap-3 justify-center mt-5">
-            <Link href="/demo" className="bg-purple-600 text-white font-bold px-6 py-3 rounded-full flex-1 text-center">▶️ Demo</Link>
-            <Link href="/main" className="bg-black text-white font-bold px-6 py-3 rounded-full flex-1 text-center">📚 Main</Link>
+            <Link href="/demo" className="bg-purple-600 text-white font-bold px-6 py-3 rounded-full flex-1 text-center"> Demo</Link>
+            <Link href="/main" className="bg-black text-white font-bold px-6 py-3 rounded-full flex-1 text-center"> Main</Link>
           </div>
-          <p className="text-xs text-green-600 font-bold mt-2">✅ Admin - connectimmediately@gmail.com - All Time Access</p>
+          <p className="text-xs text-green-600 font-bold mt-2"> Admin - connectimmediately@gmail.com - All Time Access</p>
         </div>
 
         {/* 3 TUITIONS SCHEDULE */}
