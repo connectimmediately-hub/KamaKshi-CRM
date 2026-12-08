@@ -1,18 +1,27 @@
 "use client"
-export default function StudioPage() {
+import { useState } from "react"
+export default function Home() {
+  const [speaking, setSpeaking] = useState(false)
+  const [text, setText] = useState("Hello! Main AshmaKshi hoon, tumhari Talking Teacher.")
+  const speak = () => {
+    window.speechSynthesis.cancel()
+    const u = new SpeechSynthesisUtterance(text)
+    u.lang = "hi-IN"
+    u.onstart = () => setSpeaking(true)
+    u.onend = () => setSpeaking(false)
+    window.speechSynthesis.speak(u)
+  }
   return (
-    <div style={{ minHeight: "100vh", padding: 16, background: "#f3f0f1", fontFamily: "sans-serif" }}>
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-        <a href="/"><button style={{ background: "#ec4899", color: "white", border: "none", padding: "9px 16px", borderRadius: 20, fontWeight: 600 }}>Home</button></a>
-        <a href="/dashboard"><button style={{ background: "#ec4899", color: "white", border: "none", padding: "9px 16px", borderRadius: 20, fontWeight: 600 }}>Dashboard</button></a>
-        <a href="/website"><button style={{ background: "#6b7280", color: "white", border: "none", padding: "9px 16px", borderRadius: 20, fontWeight: 600 }}>Website</button></a>
-      </div>
-      <h2 style={{ color: "#831843", marginTop: 20 }}>Studio</h2>
-      <p style={{ color: "#6b7280" }}>Yahan se apna page / design banao.</p>
-      <div style={{ background: "#fdf2f8", border: "1px solid #fbcfe8", borderRadius: 16, padding: 16 }}>
-        <p>✅ Studio Working Hai</p>
-        <a href="/leads/new"><button style={{ background: "#ec4899", color: "white", border: "none", padding: "10px 18px", borderRadius: 20, fontWeight: 600 }}>+ New Lead</button></a>
-      </div>
+    <div style={{ minHeight: "100vh", padding: 20, background: "#fdf2f8", textAlign: "center", fontFamily: "sans-serif" }}>
+      <h1 style={{ color: "#831843" }}>AshmaKshi - Talking Teacher 🔊</h1>
+      <p>{text}</p>
+      <textarea value={text} onChange={(e) => setText(e.target.value)} style={{ width: "90%", maxWidth: 500, padding: 10, borderRadius: 10 }} rows={3} />
+      <br />
+      <button onClick={speak} style={{ background: "#ec4899", color: "white", border: "none", padding: "12px 24px", borderRadius: 25, marginTop: 12, cursor: "pointer", fontWeight: 700 }}>
+        {speaking ? "Bol rahi hoon..." : "AshmaKshi Bolo"}
+      </button>
+      <br /><br />
+      <a href="/dashboard"><button style={{ background: "#6b7280", color: "white", border: "none", padding: "8px 16px", borderRadius: 20, cursor: "pointer" }}>Dashboard</button></a>
     </div>
   )
 }
