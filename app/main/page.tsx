@@ -6,7 +6,7 @@ export default function MainPage() {
         <div className="flex justify-between items-center">
           <Link href="/" className="text-sm font-bold">← Back</Link>
           {/* 👇 GEMINI BUTTON - MAIN ME BHI */}
-          <a href="<a href="/ai-team"><button>Connect Gemini</button></a>" target="_blank" className="bg-gradient-to-r from-purple-600 to-blue-500 text-white font-bold px-4 py-2 rounded-full text-sm">✨ Connect Gemini</a>
+          <Link href="/ai-team" className="bg-gradient-to-r from-purple-600 to-blue-500 text-white font-bold px-4 py-2 rounded-full text-sm">✨ Connect Gemini</Link>
         </div>
         <div className="bg-white rounded-2xl p-5 mt-3 shadow">
           <p className="text-xs font-bold text-purple-600">MAIN CLASS</p>
