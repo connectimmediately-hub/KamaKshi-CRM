@@ -1,7 +1,12 @@
 // app/lead/page.tsx
 "use client"
 import { useEffect, useState } from "react"
-import { supabase } from "@/lib/supabase"
+import { createClient } from "@supabase/supabase-js"
+
+const supabase = createClient(
+  process.env.NEXT_PUBLIC_SUPABASE_URL!,
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+)
 
 export default function LeadsPage() {
   const [leads, setLeads] = useState<any[]>([])
@@ -17,6 +22,7 @@ export default function LeadsPage() {
       .order("created_at", { ascending: false })
     setLeads(data || [])
   }
+
   useEffect(() => { loadLeads() }, [])
 
   async function saveLead() {
@@ -26,14 +32,16 @@ export default function LeadsPage() {
     ])
     if (error) alert(error.message)
     else {
-      setShowForm(false); setName(""); setWhatsapp(""); setEmail("")
+      setShowForm(false)
+      setName("")
+      setWhatsapp("")
+      setEmail("")
       loadLeads()
     }
   }
 
   return (
     <div style={{ padding: 16 }}>
-      {/* TOP BUTTONS - Demo / Main / Gemini */}
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
         <a href="/demo"><button>Demo</button></a>
         <a href="/main"><button>Main</button></a>
@@ -41,7 +49,6 @@ export default function LeadsPage() {
         <button onClick={() => setShowForm(!showForm)}>+ New Lead - Join Now</button>
       </div>
 
-      {/* NEW LEAD FORM */}
       {showForm && (
         <div style={{ border: "1px solid #ddd", padding: 12, marginTop: 12, borderRadius: 8 }}>
           <h3>New Lead - Join Now</h3>
@@ -54,13 +61,18 @@ export default function LeadsPage() {
 
       <h2 style={{ marginTop: 16 }}>All Leads ({leads.length})</h2>
 
-      {/* ALL LEADS LIST */}
       {leads.map((lead) => (
         <div key={lead.id} style={{ border: "1px solid #eee", padding: 10, marginTop: 8, borderRadius: 8 }}>
           <b>{lead.name}</b>
           <div>📞 WhatsApp: {lead.whatsapp || lead.phone || "No Number"}</div>
           <div>📧 {lead.email || "No Email"}</div>
-          <div>{new Date(lead.created_at).toLocaleDateString()}</div>
+          <div>{lead.created_at ? new Date(lead.created_at).toLocaleDateString() : ""}</div>
+          <button onClick={() => { navigator.clipboard.writeText(lead.whatsapp || lead.phone || ""); alert("Number Copied") }}>
+            Copy Number
+          </button>
+          <a href={`https://wa.me/${lead.whatsapp || lead.phone}`} target="_blank" rel="noreferrer">
+            <button style={{ marginLeft: 8 }}>Open WhatsApp</button>
+          </a>
         </div>
       ))}
     </div>
