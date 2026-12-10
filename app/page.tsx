@@ -1,5 +1,5 @@
 "use client"
-export default function Home() {
+  export default function Home() {
   const ashmakshiLesson = "Hello! I am AshmaKshi. Today we will learn Fractions with Pizza. We took one pizza and cut it into four equal pieces. We ate one piece, that means one by four. We ate two pieces, that means two by four. We ate three pieces, that means three by four. And when we ate full pizza, that means four by four, which is one full pizza. See, Fractions are so easy. We will meet Maths with fun!"
   const ajakshiLesson = "Hello! I am AjAkshi. Today we will learn English Tenses. There are three tenses. Present Tense, Past Tense, and Future Tense. Present Tense means now. For example, I eat pizza. Past Tense means before. For example, I ate pizza yesterday. Future Tense means after. For example, I will eat pizza tomorrow. See, Tenses are so easy. We will meet English with fun!"
   const payment = "Now listen full payment details for 1 to 1 class. Daily fees is only 101 rupees per day. Weekly fees is only 599 rupees per week. Monthly fees is only 1000 rupees per month. Six months fees is only 9999 rupees for six months. Yearly fees is only 16999 rupees for one full year. You can pay any plan and join my class. We will meet with fun! Thank you children!"
