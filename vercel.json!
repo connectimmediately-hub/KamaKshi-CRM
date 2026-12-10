@@ -5,3 +5,4 @@
     { "path": "/api/reminder", "schedule": "30 12 * * *" }
   ]
 }
+
