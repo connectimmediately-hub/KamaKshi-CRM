@@ -1,8 +1,8 @@
 "use client"
 export default function Home() {
-  const ashmakshiLesson = "Hello! I am AshmaKshi. Today we will learn Fractions with Pizza. We took one pizza and cut it into four equal pieces. We ate one piece, that means one by four. We ate two pieces, that means two by four. We ate three pieces, that means three by four. And when we ate full pizza, that means four by four, which is one full pizza. See, Fractions are so easy. Thank you children!"
-  const ajakshiLesson = "Hello! I am AjAkshi. Today we will learn Fractions with Pizza. We took one pizza and cut it into four equal pieces. We ate one piece, that means one by four. We ate two pieces, that means two by four. We ate three pieces, that means three by four. And when we ate full pizza, that means four by four, which is one full pizza. See, Fractions are so easy. Thank you children!"
-  const payment = "Now listen payment details. For 1 to 1 class, fees is only 101 rupees per day. You can pay 101 rupees and join my class. I will teach you Maths with fun!"
+  const ashmakshiLesson = "Hello! I am AshmaKshi. Today we will learn Fractions with Pizza. We took one pizza and cut it into four equal pieces. We ate one piece, that means one by four. We ate two pieces, that means two by four. We ate three pieces, that means three by four. And when we ate full pizza, that means four by four, which is one full pizza. See, Fractions are so easy. We will meet Maths with fun!"
+  const ajakshiLesson = "Hello! I am AjAkshi. Today we will learn Fractions with Pizza. We took one pizza and cut it into four equal pieces. We ate one piece, that means one by four. We ate two pieces, that means two by four. We ate three pieces, that means three by four. And when we ate full pizza, that means four by four, which is one full pizza. See, Fractions are so easy. We will meet Maths with fun!"
+  const payment = "Now listen payment details for 1 to 1 class. Daily fees is only 101 rupees per day. Weekly fees is only 599 rupees per week. Monthly fees is only 1000 rupees per month. Six months fees is only 9999 rupees for six months. Yearly fees is only 16999 rupees for one full year. You can pay any plan and join my class. We will meet Maths with fun! Thank you children!"
 
   const bolo = (text: string) => {
     window.speechSynthesis.cancel()
@@ -41,7 +41,11 @@ export default function Home() {
 
       <div style={{ border: "2px solid orange", padding: 20, borderRadius: 15 }}>
         <h2>Payment - 1-to-1 Class</h2>
-        <p style={{ fontSize: 24, fontWeight: "bold" }}>Rs.101 / Day</p>
+        <p>Daily - Rs.101 / Day</p>
+        <p>Weekly - Rs.599 / Week</p>
+        <p>Monthly - Rs.1000 / Month</p>
+        <p>6 Months - Rs.9999 / 6 Months</p>
+        <p>Yearly - Rs.16999 / Year</p>
         <button onClick={() => bolo(payment)} style={{ padding: "12px 20px", fontSize: 18, background: "orange", color: "white", border: "none", borderRadius: 10, margin: 5 }}>
           Speak Payment Details
         </button>
