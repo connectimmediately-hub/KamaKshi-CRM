@@ -41,11 +41,10 @@ export default function Home() {
 
       <div style={{ border: "2px solid orange", padding: 20, borderRadius: 15 }}>
         <h2>Full Payment Details - 1-to-1 Class</h2>
-        <p style={{ fontSize: 18 }}>Weekly - Rs.599 / Week</p>
-        <p style={{ fontSize: 18 }}>Monthly - Rs.1000 / Month</p>
-        <p style={{ fontSize: 18 }}>6 Months - Rs.9999 / 6 Months</p>
-        <p style={{ fontSize: 18 }}>Yearly - Rs.16999 / Year</p>
-        <p style={{ color: "grey" }}>Weekly fees is 599 rupees. Monthly fees is 1000 rupees. Six months fees is 9999 rupees. Yearly fees is 16999 rupees.</p>
+        <p style={{ fontSize: 20, fontWeight: "bold" }}>Weekly - Rs.599 / Week</p>
+        <p style={{ fontSize: 20, fontWeight: "bold" }}>Monthly - Rs.1000 / Month</p>
+        <p style={{ fontSize: 20, fontWeight: "bold" }}>6 Months - Rs.9999 / 6 Months</p>
+        <p style={{ fontSize: 20, fontWeight: "bold" }}>Yearly - Rs.16999 / Year</p>
         <button onClick={() => bolo(payment)} style={{ padding: "12px 20px", fontSize: 18, background: "orange", color: "white", border: "none", borderRadius: 10, margin: 5 }}>
           Speak Full Payment Details
         </button>
