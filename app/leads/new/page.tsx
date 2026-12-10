@@ -1,46 +1,54 @@
 "use client"
-import { useState } from "react"
-import { createClient } from "@supabase/supabase-js"
+export default function Home() {
+  const ashmakshiLesson = "Hello! I am AshmaKshi. Today we will learn Fractions with Pizza. We took one pizza and cut it into four equal pieces. We ate one piece, that means one by four. We ate two pieces, that means two by four. We ate three pieces, that means three by four. And when we ate full pizza, that means four by four, which is one full pizza. See, Fractions are so easy. We will meet Maths with fun!"
+  const ajakshiLesson = "Hello! I am AjAkshi. Today we will learn English Tenses. There are three tenses. Present Tense, Past Tense, and Future Tense. Present Tense means now. For example, I eat pizza. Past Tense means before. For example, I ate pizza yesterday. Future Tense means after. For example, I will eat pizza tomorrow. See, Tenses are so easy. We will meet English with fun!"
+  const payment = "Now listen payment details for 1 to 1 class. Daily fees is only 101 rupees per day. Weekly fees is only 599 rupees per week. Monthly fees is only 1000 rupees per month. Six months fees is only 9999 rupees for six months. Yearly fees is only 16999 rupees for one full year. You can pay any plan and join my class. We will meet with fun! Thank you children!"
 
-function getSupabase() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://placeholder.supabase.co"
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "placeholder-key"
-  return createClient(url, key)
-}
-
-export default function NewLeadPage() {
-  const [name, setName] = useState("")
-  const [whatsapp, setWhatsapp] = useState("")
-  const [email, setEmail] = useState("")
-
-  async function saveLead() {
-    if (!name || !whatsapp) return alert("Name + WhatsApp chahiye")
-    const supabase = getSupabase()
-    const { error } = await supabase.from("leads").insert([
-      { name, whatsapp, email: email || null, source: "New Lead" }
-    ])
-    if (error) alert(error.message)
-    else {
-      alert("Lead Saved!")
-      window.location.href = "/lead"
+  const bolo = (text: string) => {
+    window.speechSynthesis.cancel()
+    const parts = text.split(". ")
+    let i = 0
+    const bolna = () => {
+      if (i >= parts.length) return
+      const utter = new SpeechSynthesisUtterance(parts[i])
+      utter.lang = "en-IN"
+      utter.rate = 0.9
+      utter.onend = () => { i++; bolna() }
+      window.speechSynthesis.speak(utter)
     }
+    bolna()
   }
 
   return (
-    <div style={{ padding: 16 }}>
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-        <a href="/demo"><button>Demo</button></a>
-        <a href="/main"><button>Main</button></a>
-        <a href="/ai-team"><button>Gemini / AI Team</button></a>
-        <a href="/lead"><button>All Leads</button></a>
+    <div style={{ padding: 20, textAlign: "center", fontFamily: "sans-serif" }}>
+      <h1>Talking Teachers</h1>
+
+      <div style={{ border: "2px solid #7c3aed", padding: 20, borderRadius: 15, marginBottom: 20 }}>
+        <h2>1. AshmaKshi</h2>
+        <p>Today Topic - Fractions With Pizza</p>
+        <button onClick={() => bolo(ashmakshiLesson)} style={{ padding: "12px 20px", fontSize: 18, background: "#7c3aed", color: "white", border: "none", borderRadius: 10, margin: 5 }}>
+          AshmaKshi Speak - Lesson
+        </button>
       </div>
 
-      <h2 style={{ marginTop: 16 }}>New Lead - Join Now</h2>
-      <div style={{ border: "1px solid #ddd", padding: 12, marginTop: 12, borderRadius: 8 }}>
-        <input placeholder="Name" value={name} onChange={e => setName(e.target.value)} style={{ display: "block", margin: 6, padding: 8, width: "100%" }} />
-        <input placeholder="WhatsApp / Phone - 91968..." value={whatsapp} onChange={e => setWhatsapp(e.target.value)} style={{ display: "block", margin: 6, padding: 8, width: "100%" }} />
-        <input placeholder="Email (optional)" value={email} onChange={e => setEmail(e.target.value)} style={{ display: "block", margin: 6, padding: 8, width: "100%" }} />
-        <button onClick={saveLead}>Save Lead</button>
+      <div style={{ border: "2px solid green", padding: 20, borderRadius: 15, marginBottom: 20 }}>
+        <h2>2. AjAkshi</h2>
+        <p>Today Topic - English Tenses</p>
+        <button onClick={() => bolo(ajakshiLesson)} style={{ padding: "12px 20px", fontSize: 18, background: "green", color: "white", border: "none", borderRadius: 10, margin: 5 }}>
+          AjAkshi Speak - Lesson
+        </button>
+      </div>
+
+      <div style={{ border: "2px solid orange", padding: 20, borderRadius: 15 }}>
+        <h2>Payment - 1-to-1 Class</h2>
+        <p>Daily - Rs.101 / Day</p>
+        <p>Weekly - Rs.599 / Week</p>
+        <p>Monthly - Rs.1000 / Month</p>
+        <p>6 Months - Rs.9999 / 6 Months</p>
+        <p>Yearly - Rs.16999 / Year</p>
+        <button onClick={() => bolo(payment)} style={{ padding: "12px 20px", fontSize: 18, background: "orange", color: "white", border: "none", borderRadius: 10, margin: 5 }}>
+          Speak Payment Details
+        </button>
       </div>
     </div>
   )
