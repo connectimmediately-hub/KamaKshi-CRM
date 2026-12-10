@@ -1,6 +1,6 @@
 "use client"
 export default function NewPage() {
-  const puraScript = "Hello! I am AshmaKshi, and I am AjAkshi. Today we will learn Fractions together. Look children, we took one pizza and cut it into four equal pieces. We ate one piece, that means one by four. We ate two pieces, that means two by four. We ate three pieces, that means three by four. And when we ate the full pizza, that means four by four, which is one full pizza. See, Fractions are so easy. From one pizza we learned full Fractions. Thank you children! We will meet in next class, we will learn Maths with fun!"
+  const puraScript = "Hello! I am AjAkshi. Today we will learn Fractions with Pizza. We took one pizza and cut it into four equal pieces. We ate one piece, that means one by four. We ate two pieces, that means two by four. We ate three pieces, that means three by four. And when we ate full pizza, that means four by four, which is one full pizza. See, Fractions are so easy. Thank you children! And for 1 to 1 class, fees is only 101 rupees per day. You can pay 101 rupees and join my class. I will teach you Maths with fun!"
   const bolo = () => {
     window.speechSynthesis.cancel()
     const parts = puraScript.split(". ")
@@ -18,14 +18,13 @@ export default function NewPage() {
   return (
     <div style={{ padding: 20, textAlign: "center", fontFamily: "sans-serif" }}>
       <h1>AjAkshi - Talking Teacher</h1>
-      <p>Hello! Today we will learn Fractions. Pizza Example!</p>
+      <p>Today Topic - Fractions With Pizza</p>
       <button onClick={bolo} style={{ padding: "12px 20px", fontSize: 18, background: "green", color: "white", border: "none", borderRadius: 10 }}>
-        AjAkshi Speak - Listen Full
+        AjAkshi Speak
       </button>
       <div style={{ marginTop: 30, border: "2px solid green", padding: 20, borderRadius: 15 }}>
         <h2>Payment - 1-to-1 Class</h2>
         <p style={{ fontSize: 24, fontWeight: "bold" }}>Rs.101 / Day</p>
-        <button style={{ padding: "12px 20px", background: "green", color: "white", border: "none", borderRadius: 10, fontSize: 18 }}>Pay Rs.101 - Join Class</button>
       </div>
     </div>
   )
