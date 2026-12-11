@@ -1,8 +1,0 @@
-{
-  "crons": [
-    { "path": "/api/reminder", "schedule": "30 3 * * *" },
-    { "path": "/api/reminder", "schedule": "30 8 * * *" },
-    { "path": "/api/reminder", "schedule": "30 12 * * *" }
-  ]
-}
-
