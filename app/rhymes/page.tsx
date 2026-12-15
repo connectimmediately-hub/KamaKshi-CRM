@@ -68,3 +68,16 @@ export default function Page() {
     </div>
   );
 }
+const referenceId = "THUNDER-" + Math.floor(100 + Math.random() * 900);
+// 1. Supabase me lead save karo
+// 2. Phir email function call karo
+await fetch("/api/send-lead-email", {
+  method: "POST",
+  body: JSON.stringify({
+    student_name: studentName,
+    email: email,
+    reference_id: referenceId,
+    course: course
+  })
+});
+
